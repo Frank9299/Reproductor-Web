@@ -3,8 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
-<meta name="theme-color" content="#071426"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><link rel="manifest" href="./manifest-phone.json"/><link rel="apple-touch-icon" href="./icons/icon-192.png"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
 <title>Music Franklin Pro</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
@@ -598,14 +597,13 @@ body.franklin-tv-mode #file-list .cancion-item-ui { min-height: 82px !important;
             try { getAnalytics(app); } catch(_) {}
             const db = getDatabase(app);
 
-            window.sendFirebaseCommand = function(type, value, engine = 'local') { const payload={type:type,value:value,engine:engine,timestamp:Date.now()}; if(window.FranklinLAN && window.FranklinLAN.connected) window.FranklinLAN.send('command',payload); else set(ref(db, 'reproductor_control/command'), payload); };
+            window.sendFirebaseCommand = function(type, value, engine = 'local') { set(ref(db, 'reproductor_control/command'), { type: type, value: value, engine: engine, timestamp: Date.now() }); };
             // Canal dedicado para el volumen de transmisión: evita colisiones con otros comandos.
             window.sendFirebaseStreamVolume = function(value) {
                 const volume = Math.max(0, Math.min(1, Number(value) || 0));
                 // Ambos lados pueden solicitar el volumen de transmisión.
                 // El rol se incluye solo para diagnóstico/sincronización de la interfaz.
-                if(window.FranklinLAN && window.FranklinLAN.connected) window.FranklinLAN.send('streamVolume',{value:volume,sender:window.currentRole==='controlled'?'player':'controller',timestamp:Date.now()});
-                else set(ref(db, 'reproductor_control/streamVolume'), {
+                set(ref(db, 'reproductor_control/streamVolume'), {
                     value: volume,
                     sender: window.currentRole === 'controlled' ? 'player' : 'controller',
                     timestamp: Date.now()
@@ -631,7 +629,7 @@ body.franklin-tv-mode #file-list .cancion-item-ui { min-height: 82px !important;
                     window.executeLocalSetStreamVolume(volume);
                 }
             });
-            window.updateFirebaseStatus = function(statusObj) { if(window.FranklinLAN && window.FranklinLAN.connected) window.FranklinLAN.send('status',statusObj); else set(ref(db, 'reproductor_control/status'), statusObj); };
+            window.updateFirebaseStatus = function(statusObj) { set(ref(db, 'reproductor_control/status'), statusObj); };
             window.sendFirebaseSettings = function(settingsObj) { update(ref(db, 'reproductor_control/settings'), { ...settingsObj, sender: window.currentRole, timestamp: Date.now() }); };
 
             // Audio bidireccional entre teléfonos + envío del audio del teléfono a TV.
@@ -641,8 +639,7 @@ body.franklin-tv-mode #file-list .cancion-item-ui { min-height: 82px !important;
                 { urls: 'stun:stun.l.google.com:19302' },
                 { urls: 'stun:stun1.l.google.com:19302' }
             ] };
-            let receiverPeer = null, senderPeer = null, tvSenderPeer = null, localTvPeer = null;
-            let localTvIceQueue = [];
+            let receiverPeer = null, senderPeer = null, tvSenderPeer = null;
             let answerListener = null, phoneIceListener = null, controllerIceListener = null;
             let micStream = null, micProcessedStream = null, micEnabled = false;
             let micTransceiver = null, micTransceiverPeer = null;
@@ -839,7 +836,7 @@ body.franklin-tv-mode #file-list .cancion-item-ui { min-height: 82px !important;
                 }, { once: true });
             }
             function getMicPeers() {
-                return [receiverPeer, senderPeer, tvSenderPeer, localTvPeer].filter((peer, index, all) =>
+                return [receiverPeer, senderPeer, tvSenderPeer].filter((peer, index, all) =>
                     peer && all.indexOf(peer) === index && peer.signalingState !== 'closed');
             }
             async function createCleanMicStream(rawStream) {
@@ -1117,66 +1114,38 @@ body.franklin-tv-mode #file-list .cancion-item-ui { min-height: 82px !important;
                             size: p.size || 0, lastModified: p.lastModified || 0
                         }));
                     });
-                    if(window.FranklinLAN && window.FranklinLAN.connected) window.FranklinLAN.send('library',libraryData);
-                    else set(ref(db, 'reproductor_control/library'), libraryData);
+                    set(ref(db, 'reproductor_control/library'), libraryData);
                 }
             };
 
-            function executeIncomingCommand(cmd) {
-                if(!cmd || window.currentRole !== 'controlled') return;
-                if (cmd.engine === 'system') { if (cmd.type === 'SWITCH_VIEW') window.switchView(cmd.value, true); return; }
-                if(cmd.type === 'PLAY') window.executeLocalPlay();
-                else if(cmd.type === 'PAUSE') window.executeLocalPause();
-                else if(cmd.type === 'NEXT') window.executeLocalNext();
-                else if(cmd.type === 'PREV') window.executeLocalPrev();
-                else if(cmd.type === 'SET_VOLUME') window.executeLocalSetVolume(cmd.value);
-                else if(cmd.type === 'SET_STREAM_VOLUME') window.executeLocalSetStreamVolume(cmd.value);
-                else if(cmd.type === 'LOAD_SORT_METADATA') window.prepareFolderSortMetadata(cmd.value).then(() => window.syncLibraryToFirebase());
-                else if(cmd.type === 'PLAY_TRACK') window.executeLocalPlayTrack(cmd.value);
-                else if(cmd.type === 'START_TIMER') window.executeLocalStartTimer(cmd.value);
-                else if(cmd.type === 'CANCEL_TIMER') window.executeLocalCancelTimer();
-                else if(cmd.type === 'START_AUTOPLAY') window.executeLocalStartAutoPlay(cmd.value);
-                else if(cmd.type === 'CANCEL_AUTOPLAY') window.executeLocalCancelAutoPlay();
-                else if(cmd.type === 'SEEK') window.executeLocalSeek(cmd.value);
-                else if(cmd.type === 'TOGGLE_SHUFFLE') window.executeLocalToggleShuffle();
-                else if(cmd.type === 'TOGGLE_REPEAT') window.executeLocalToggleRepeat();
-            }
-            async function handleLocalTVOffer(offer) {
-                if (window.currentRole !== 'controlled' || !offer || !offer.type || !offer.sdp) return;
-                try {
-                    if (localTvPeer) { try { localTvPeer.close(); } catch (_) {} }
-                    const stream = window.__franklinGetAudioStream && window.__franklinGetAudioStream();
-                    if (!stream) throw new Error('Inicia una canción en el teléfono antes de conectar el TV.');
-                    localTvPeer = new RTCPeerConnection(window.FranklinLAN && window.FranklinLAN.connected ? {iceServers:[]} : rtcConfig);
-                    localTvIceQueue = [];
-                    stream.getAudioTracks().forEach(track => localTvPeer.addTrack(track, stream));
-                    localTvPeer.onicecandidate = e => { if (e.candidate && window.FranklinLAN) window.FranklinLAN.send('rtc-ice-phone', e.candidate.toJSON()); };
-                    localTvPeer.ontrack = e => handleIncomingMic(localTvPeer, e);
-                    localTvPeer.onconnectionstatechange = () => console.info('TV LAN WebRTC:', localTvPeer && localTvPeer.connectionState);
-                    await localTvPeer.setRemoteDescription(new RTCSessionDescription(offer));
-                    await attachMicToPeer(localTvPeer);
-                    const answer = await localTvPeer.createAnswer();
-                    await localTvPeer.setLocalDescription(answer);
-                    window.FranklinLAN.send('rtc-answer', {type:answer.type,sdp:answer.sdp});
-                    for (const candidate of localTvIceQueue.splice(0)) { try { await localTvPeer.addIceCandidate(new RTCIceCandidate(candidate)); } catch (_) {} }
-                } catch (e) { console.warn('Audio TV por LAN:', e); }
-            }
-            window.addEventListener('franklin:lan', event => {
-                const m=event.detail||{};
-                if(m.type==='command') executeIncomingCommand(m.payload);
-                else if(m.type==='rtc-offer') handleLocalTVOffer(m.payload);
-                else if(m.type==='rtc-ice-tv' && m.payload) {
-                    if(localTvPeer && localTvPeer.remoteDescription) localTvPeer.addIceCandidate(new RTCIceCandidate(m.payload)).catch(()=>{});
-                    else localTvIceQueue.push(m.payload);
-                }
-            });
-            window.addEventListener('franklin:lan-status', event => { document.documentElement.dataset.lan=event.detail&&event.detail.connected?'online':'offline'; if(event.detail&&event.detail.connected&&window.currentRole==='controlled'&&window.syncLibraryToFirebase)window.syncLibraryToFirebase(); });
             let lastCommandTimestamp = 0;
             onValue(ref(db, 'reproductor_control/command'), (snapshot) => {
                 const cmd = snapshot.val();
                 if(cmd && cmd.timestamp > lastCommandTimestamp) {
                     lastCommandTimestamp = cmd.timestamp;
-                    executeIncomingCommand(cmd);
+                    if(window.currentRole === 'controlled') {
+                        if (cmd.engine === 'system') {
+                            if (cmd.type === 'SWITCH_VIEW') window.switchView(cmd.value, true);
+                        } else {
+                            if(cmd.type === 'PLAY') window.executeLocalPlay();
+                            else if(cmd.type === 'PAUSE') window.executeLocalPause();
+                            else if(cmd.type === 'NEXT') window.executeLocalNext();
+                            else if(cmd.type === 'PREV') window.executeLocalPrev();
+                            else if(cmd.type === 'SET_VOLUME') window.executeLocalSetVolume(cmd.value);
+                            else if(cmd.type === 'SET_STREAM_VOLUME') window.executeLocalSetStreamVolume(cmd.value);
+                            else if(cmd.type === 'LOAD_SORT_METADATA') {
+                                window.prepareFolderSortMetadata(cmd.value).then(() => window.syncLibraryToFirebase());
+                            }
+                            else if(cmd.type === 'PLAY_TRACK') window.executeLocalPlayTrack(cmd.value);
+                            else if(cmd.type === 'START_TIMER') window.executeLocalStartTimer(cmd.value);
+                            else if(cmd.type === 'CANCEL_TIMER') window.executeLocalCancelTimer();
+                            else if(cmd.type === 'START_AUTOPLAY') window.executeLocalStartAutoPlay(cmd.value);
+                            else if(cmd.type === 'CANCEL_AUTOPLAY') window.executeLocalCancelAutoPlay();
+                            else if(cmd.type === 'SEEK') window.executeLocalSeek(cmd.value);
+                            else if(cmd.type === 'TOGGLE_SHUFFLE') window.executeLocalToggleShuffle();
+                            else if(cmd.type === 'TOGGLE_REPEAT') window.executeLocalToggleRepeat();
+                        }
+                    }
                 }
             });
 
@@ -1764,7 +1733,7 @@ body.franklin-tv-mode #file-list .cancion-item-ui { min-height: 82px !important;
                     title: pista.nombre.replace(/\.[^/.]+$/, ""), 
                     artist: appName, 
                     album: "Directorio: " + pista.carpeta.toUpperCase(),
-                    artwork: [ { src: './icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: './icons/icon-512.png', sizes: '512x512', type: 'image/png' } ]
+                    artwork: [ { src: 'https://cdn-icons-png.flaticon.com/512/3011/3011116.png', sizes: '512x512', type: 'image/png' } ]
                 });
                 navigator.mediaSession.playbackState = state.isPlaying ? "playing" : "paused";
                 try {
@@ -1787,9 +1756,6 @@ body.franklin-tv-mode #file-list .cancion-item-ui { min-height: 82px !important;
                 navigator.mediaSession.setActionHandler('pause', () => { togglePlay(); });
                 navigator.mediaSession.setActionHandler('previoustrack', () => { prevTrack(); });
                 navigator.mediaSession.setActionHandler('nexttrack', () => { nextTrack(); });
-                try { navigator.mediaSession.setActionHandler('seekbackward', e => { const m=getActiveMedia(); if(m) m.currentTime=Math.max(0,m.currentTime-(e.seekOffset||10)); }); } catch(_) {}
-                try { navigator.mediaSession.setActionHandler('seekforward', e => { const m=getActiveMedia(); if(m&&Number.isFinite(m.duration)) m.currentTime=Math.min(m.duration,m.currentTime+(e.seekOffset||10)); }); } catch(_) {}
-                try { navigator.mediaSession.setActionHandler('seekto', e => { const m=getActiveMedia(); if(m&&Number.isFinite(e.seekTime)) m.currentTime=Math.max(0,Math.min(m.duration||e.seekTime,e.seekTime)); }); } catch(_) {}
             }
         }
 
@@ -2486,19 +2452,5 @@ attemptAutoLoadFolder(); initMediaSessionActions(); window.updateLocalVolumeUI(m
         }
     })();
     </script>
-<script src="./local-sync.js"></script>
-<script>
-(function(){
-  if ('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')) {
-    window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(e){console.warn('PWA: no se pudo registrar Service Worker',e);}); });
-  }
-  if(window.FranklinLAN){
-    var lanButton=document.createElement('button');lanButton.type='button';lanButton.textContent='⌁ LAN';lanButton.setAttribute('aria-label','Configurar servidor de red local');lanButton.style.cssText='position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9998;padding:9px 13px;border:1px solid rgba(103,232,249,.35);border-radius:999px;background:rgba(8,18,35,.92);color:#a5f3fc;font:700 12px system-ui;box-shadow:0 6px 22px #0006';lanButton.addEventListener('click',function(){window.FranklinLAN.configure();});document.body.appendChild(lanButton);
-    window.addEventListener('franklin:lan',function(ev){var m=ev.detail||{};if(m.type==='status')window.__franklinLanLastStatus=m.payload; if(m.type==='library')window.__franklinLanLastLibrary=m.payload; if(m.type==='streamVolume'&&m.payload){var v=Math.max(0,Math.min(1,Number(m.payload.value)||0));if(window.updateHeaderRemoteVolumeUI)window.updateHeaderRemoteVolumeUI(v);if(window.currentRole==='controlled'&&window.executeLocalSetStreamVolume)window.executeLocalSetStreamVolume(v);}});
-  }
-  var audio=document.getElementById('main-audio');
-  if(audio&&'mediaSession' in navigator){['play','pause','timeupdate','loadedmetadata','durationchange'].forEach(function(name){audio.addEventListener(name,function(){try{var title=document.getElementById('full-title')?.textContent||document.getElementById('mini-title')?.textContent||'Music Franklin Pro';navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:'Music Franklin Pro',album:'Biblioteca personal',artwork:[{src:'./icons/icon-192.png',sizes:'192x192',type:'image/png'},{src:'./icons/icon-512.png',sizes:'512x512',type:'image/png'}]});navigator.mediaSession.playbackState=audio.paused?'paused':'playing';if(audio.duration>0&&navigator.mediaSession.setPositionState)navigator.mediaSession.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate||1,position:Math.min(audio.currentTime,audio.duration)});}catch(_){} });});}
-})();
-</script>
 </body>
 </html>
