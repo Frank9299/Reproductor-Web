@@ -1,9 +1,9 @@
 {
-  "id": "./",
+  "id": "./index.html",
   "name": "Music Franklin Pro",
   "short_name": "Franklin Pro",
-  "description": "Reproductor de música y controlador multidispositivo para teléfono y TV.",
-  "start_url": "./?source=pwa",
+  "description": "Reproductor de música, controlador multidispositivo y receptor para TV.",
+  "start_url": "./index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
