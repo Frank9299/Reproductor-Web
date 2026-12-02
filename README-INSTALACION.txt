@@ -4,7 +4,7 @@ MUSIC FRANKLIN PRO · PWA + MODO LAN
 CONTENIDO
 - telefono.html: reproductor/control del teléfono (se conserva la lógica principal).
 - Musica_tvbox.html: interfaz TV/receptor, con orientación horizontal.
-- manifest-phone.json / manifest-tv.json: instalación independiente por dispositivo.
+- manifest.json: manifiesto PWA unificado en la raíz.
 - sw.js: caché de la aplicación y fallback de navegación sin conexión.
 - local-sync.js + server.js: sincronización de biblioteca/estado/comandos por LAN.
 - icons/: iconos 192 y 512 px.
