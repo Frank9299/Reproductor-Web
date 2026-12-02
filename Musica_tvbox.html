@@ -1,225 +1,945 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070d18"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest-tv.json"><link rel="apple-touch-icon" href="./icons/icon-192.png">
-<title>Music Franklin Pro · TV</title>
-<style>
-:root{color-scheme:dark;--bg:#070d18;--panel:#101d30;--panel2:#14243a;--line:#263d58;--cyan:#55e6ee;--violet:#9b8cff;--muted:#9fb2c9;--white:#f4f8ff;--green:#64e6ba;--focus:#a6f7ff}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:Inter,Arial,Roboto,sans-serif}
-body{background:radial-gradient(ellipse at 12% 0%,#123653 0,transparent 36%),radial-gradient(ellipse at 100% 100%,#28204b 0,transparent 38%),linear-gradient(135deg,#070d18,#0d1425 58%,#101329)}
-button,input{font:inherit}button{color:inherit;cursor:pointer;border:1px solid #304763;background:linear-gradient(145deg,#1a2c45,#142239);border-radius:clamp(10px,1vw,18px);transition:background .16s,border-color .16s,transform .16s}
-button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:4px;box-shadow:0 0 0 7px #55e6ee25}
-button:disabled{opacity:.45;cursor:not-allowed}
-#app{width:100%;height:100%;height:100dvh;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:clamp(10px,1.4vh,20px);padding:clamp(18px,2.3vw,42px) clamp(22px,3vw,56px);max-width:2200px;margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 clamp(10px,1.4vh,18px);border-bottom:1px solid #ffffff20}
-.brand{font-weight:900;font-size:clamp(24px,2.2vw,42px);letter-spacing:.11em}.brand b{color:var(--cyan);text-shadow:0 0 24px #55e6ee45}
-#connection{font-size:clamp(13px,1vw,18px);color:var(--muted);text-align:right;white-space:nowrap}
-.topbar{display:flex;align-items:center;gap:clamp(10px,1vw,18px);min-height:clamp(48px,6vh,72px)}
-.action{padding:clamp(11px,1vw,18px) clamp(16px,1.4vw,26px);font-size:clamp(14px,1vw,19px);font-weight:800;letter-spacing:.035em;white-space:nowrap}
-#connectBtn{border:0;background:linear-gradient(110deg,#08a8ba,#6557c9);color:#06111e;box-shadow:0 8px 28px #13b6ca24}
-#audioState{font-size:clamp(12px,.9vw,16px);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-main{display:grid;grid-template-columns:minmax(330px, .92fr) minmax(0,1.25fr);gap:clamp(14px,1.6vw,28px);min-height:0}
-.panel{background:linear-gradient(145deg,#14243bdc,#0b1729ed);border:1px solid #314762;border-radius:clamp(17px,1.5vw,27px);padding:clamp(17px,1.7vw,32px);min-height:0;display:flex;flex-direction:column;box-shadow:0 18px 55px #0004;overflow:hidden}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(12px,1.4vh,20px)}
-.panel-head-actions{display:flex;align-items:center;gap:10px}
-h2{margin:0;color:#bdf8ff;font-size:clamp(18px,1.35vw,25px);letter-spacing:.04em}
-.subtle{font-size:clamp(12px,.86vw,15px);color:var(--muted)}
-#backBtn{display:none;padding:9px 15px;font-size:clamp(12px,.85vw,15px)}
-#expandPlayerBtn{padding:9px 13px;font-size:clamp(14px,1vw,18px);line-height:1;display:grid;place-items:center}
-#folders{display:flex;flex-direction:column;gap:clamp(7px,.8vh,12px);overflow:auto;min-height:0;padding:3px 6px 5px 2px;scrollbar-width:thin;scrollbar-color:#397b91 transparent}
-.item{width:100%;min-height:clamp(48px,6.2vh,76px);padding:clamp(10px,.9vw,17px) clamp(12px,1vw,20px);display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;font-size:clamp(15px,1.05vw,20px);line-height:1.25}
-.item .item-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item .item-meta{font-size:.78em;color:var(--muted);white-space:nowrap}
-.item.selected,.item:focus-visible{background:linear-gradient(100deg,#10536a,#302d65);border-color:var(--cyan);box-shadow:0 0 0 1px #55e6ee45,0 8px 25px #0003}
-.empty{padding:20px;color:var(--muted);font-size:clamp(14px,1vw,18px);line-height:1.6}
-#rightPanel{justify-content:space-between}
-.player{display:flex;flex-direction:column;justify-content:center;align-items:stretch;flex:1;min-height:0;padding:clamp(10px,2vw,36px) clamp(4px,1vw,18px)}
-.now-label{color:var(--green);font-size:clamp(12px,.9vw,16px);font-weight:800;letter-spacing:.16em}
-#trackTitle{font-size:clamp(26px,3vw,58px);font-weight:850;line-height:1.12;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin:clamp(12px,1.8vh,25px) 0 clamp(25px,3vh,44px);overflow-wrap:anywhere}
-#progress{width:100%;accent-color:var(--cyan);height:clamp(18px,2vh,25px);cursor:pointer}
-.times{display:flex;justify-content:space-between;color:var(--muted);font-variant-numeric:tabular-nums;font-size:clamp(13px,.95vw,17px);margin:5px 0 clamp(24px,3vh,42px)}
-.controls{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.2vw,22px);flex-wrap:nowrap}
-.controls button{width:clamp(54px,5vw,88px);height:clamp(54px,5vw,88px);font-size:clamp(20px,1.8vw,32px);display:grid;place-items:center}
-.controls .primary{width:clamp(70px,6.4vw,112px);height:clamp(70px,6.4vw,112px);font-size:clamp(26px,2.3vw,42px);background:linear-gradient(125deg,#63e8ef,#9a8cff);color:#07111e;border:0;font-weight:900}
-#rightFooter{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:clamp(12px,1.4vh,20px);border-top:1px solid #ffffff17}
-.volume-wrap{display:flex;align-items:center;gap:12px;min-width:0}.volume-wrap label{font-size:clamp(12px,.9vw,16px);color:var(--muted);white-space:nowrap}#volume{width:clamp(110px,13vw,230px);accent-color:var(--cyan)}
-#remoteAudio,#remoteMic{display:none}#audioOnlyBtn{padding:10px 15px;font-size:clamp(12px,.85vw,15px)}
-body.audio-only #app{visibility:hidden}body.audio-only:after{content:"";position:fixed;inset:0;background:#000;z-index:9999}
-body.player-expanded header,body.player-expanded .topbar,body.player-expanded #libraryPanel{display:none}
-body.player-expanded #app{grid-template-rows:minmax(0,1fr);gap:0;padding:clamp(18px,2.5vw,44px) clamp(24px,4vw,72px)}
-body.player-expanded main{grid-template-columns:minmax(0,1fr)}
-body.player-expanded #trackTitle{font-size:clamp(34px,4.2vw,74px)}
-body.player-expanded .controls button{width:clamp(64px,6vw,104px);height:clamp(64px,6vw,104px);font-size:clamp(24px,2.2vw,38px)}
-body.player-expanded .controls .primary{width:clamp(84px,7.6vw,132px);height:clamp(84px,7.6vw,132px);font-size:clamp(32px,2.8vw,50px)}
-#help{color:var(--muted);font-size:clamp(11px,.75vw,14px);text-align:right}
-@media (max-aspect-ratio: 4/3){#app{padding:14px;gap:10px}main{grid-template-columns:minmax(230px,.85fr) minmax(0,1.15fr)}.panel{padding:14px}.topbar{flex-wrap:wrap}#audioState{min-width:100%}}
-@media (max-width:900px){main{grid-template-columns:minmax(210px,.85fr) minmax(0,1.15fr);gap:10px}.controls{gap:7px}.controls button{width:48px;height:48px}.controls .primary{width:62px;height:62px}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070d18" />
+  <title>Music Franklin Pro • TV</title>
+  <style>
+    :root {
+      --bg: #070d18;
+      --panel: rgba(15, 25, 45, 0.85);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at top, #0f1e3a 0%, var(--bg) 75%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:focus, input:focus, .item:focus {
+      outline: none;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--accent-glow), 0 0 18px var(--accent-glow);
+      transform: scale(1.03);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #app {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 24px;
+      gap: 16px;
+    }
+
+    /* Barra Superior */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 20px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: clamp(18px, 2vw, 26px);
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: clamp(13px, 1.2vw, 16px);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #connectBtn {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    #micBtn.active {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-color: #f87171;
+    }
+
+    .mic-panel {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    #micGain {
+      width: 80px;
+      accent-color: var(--accent);
+    }
+
+    .status-pill {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Contenedor Principal */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      position: relative;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .panel-head h2 {
+      font-size: clamp(16px, 1.5vw, 22px);
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #backBtn {
+      display: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Biblioteca / Lista de Carpetas y Canciones */
+    #folders {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 6px;
+    }
+
+    #folders::-webkit-scrollbar {
+      width: 6px;
+    }
+    #folders::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: clamp(15px, 1.3vw, 19px);
+      font-weight: 600;
+      text-align: left;
+      width: 100%;
+    }
+
+    .item.selected {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .badge {
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Reproductor (Normal y Pantalla Completa 100% TV) */
+    #rightPanel {
+      justify-content: space-between;
+    }
+
+    #rightPanel.fullscreen-player {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 900;
+      border-radius: 0;
+      border: none;
+      padding: 36px 56px;
+      background: radial-gradient(circle at center, #112244 0%, #050914 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .fullscreen-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #fullscreenBackBtn {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    #rightPanel.fullscreen-player #fullscreenBackBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #toggleFullscreenBtn {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid var(--accent);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .player {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    #rightPanel.fullscreen-player .player {
+      gap: 32px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .now-label {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    #rightPanel.fullscreen-player .now-label {
+      font-size: 18px;
+    }
+
+    #trackTitle {
+      font-size: clamp(22px, 2.5vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    #rightPanel.fullscreen-player #trackTitle {
+      font-size: clamp(32px, 4vw, 54px);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #progress {
+      width: 100%;
+      height: 10px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    #rightPanel.fullscreen-player #progress {
+      height: 14px;
+    }
+
+    .times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #rightPanel.fullscreen-player .times {
+      font-size: 20px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .controls button {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .controls button.primary {
+      width: 82px;
+      height: 82px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04101e;
+      font-size: 30px;
+      font-weight: 900;
+      border: none;
+    }
+
+    #rightPanel.fullscreen-player .controls {
+      gap: 32px;
+    }
+
+    #rightPanel.fullscreen-player .controls button {
+      width: 86px;
+      height: 86px;
+      font-size: 32px;
+    }
+
+    #rightPanel.fullscreen-player .controls button.primary {
+      width: 110px;
+      height: 110px;
+      font-size: 42px;
+    }
+
+    #rightFooter {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Pantalla Negra "Solo Audio" con botón visible para salir */
+    #audioOnlyOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    #audioOnlyOverlay.active {
+      display: flex;
+    }
+
+    .audio-only-info {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 16px;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    #exitAudioOnlyBtn {
+      padding: 16px 32px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(56, 189, 248, 0.6);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    #exitAudioOnlyBtn:focus, #exitAudioOnlyBtn:hover {
+      background: #0284c7;
+      border-color: #38bdf8;
+    }
+  </style>
 </head>
 <body>
-<div id="app">
-<header><div class="brand">MUSIC <b>FRANKLIN PRO</b> <span style="color:#9fb2c9;font-weight:500">· TV</span></div><div id="connection">● TV DESCONECTADO</div></header>
-<div class="topbar">
- <button class="action" id="connectBtn">AUDIO DESCONECTADO</button><button class="action" id="lanConfigBtn" type="button">RED LOCAL</button>
- <button id="audioOnlyBtn">◼ SOLO AUDIO</button>
- <span id="audioState">Esperando conexión con el teléfono reproductor…</span>
-</div>
-<main>
-<section class="panel" id="libraryPanel">
- <div class="panel-head"><div><h2 id="libraryHeading">Biblioteca del teléfono</h2><div class="subtle" id="librarySub">Selecciona con ↑ ↓ y confirma con OK</div></div><button id="backBtn">← VOLVER</button></div>
- <div id="folders" role="listbox" aria-label="Biblioteca"><div class="empty">Conecta el teléfono reproductor para cargar sus carpetas y canciones.</div></div>
-</section>
-<section class="panel" id="rightPanel">
- <div class="panel-head"><h2>Control de reproducción</h2><div class="panel-head-actions"><span class="subtle" id="playingState">EN ESPERA</span><button id="expandPlayerBtn" type="button" title="Ampliar o restaurar vista de reproducción" aria-label="Ampliar o restaurar vista de reproducción" aria-pressed="false">⛶</button></div></div>
- <div class="player">
-  <div class="now-label">SONANDO AHORA</div><div id="trackTitle">Ninguna canción seleccionada</div>
-  <input id="progress" type="range" min="0" max="100" value="0" aria-label="Posición de reproducción">
-  <div class="times"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div>
-  <div class="controls"><button id="shuffle" title="Aleatorio" aria-label="Aleatorio">🔀</button><button id="prev" title="Anterior" aria-label="Anterior">⏮</button><button id="play" class="primary" title="Reproducir o pausar" aria-label="Reproducir o pausar">▶</button><button id="next" title="Siguiente" aria-label="Siguiente">⏭</button><button id="repeat" title="Repetir" aria-label="Repetir">🔁</button></div>
- </div>
- <div id="rightFooter"><div class="volume-wrap"><label for="volume">Volumen TV</label><input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div><div id="help">Flechas: navegar · OK: elegir · Atrás: volver</div></div>
-</section>
-</main>
-<audio id="remoteAudio" autoplay playsinline></audio><audio id="remoteMic" autoplay playsinline></audio>
-</div>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-<script>
-(function(){'use strict';
-var firebaseConfig={apiKey:"AIzaSyCROZ20n9v4WesAHLg-Ngk-wAsWg3IquaE",authDomain:"reproductor-de-musica-d9baf.firebaseapp.com",databaseURL:"https://reproductor-de-musica-d9baf-default-rtdb.firebaseio.com",projectId:"reproductor-de-musica-d9baf",storageBucket:"reproductor-de-musica-d9baf.firebasestorage.app",messagingSenderId:"154788397343",appId:"1:154788397343:web:f5164dfeac0d2bdae9302a"};
-var db=null,pc=null,localRtcMode=false,localIceQueue=[],folders={},tracks=[],activeFolder=null,focusIndex=0,seenPhoneIce={},seenAnswer=false,isConnectingAudio=false;
-var $=function(id){return document.getElementById(id)};
-function status(t){$('connection').textContent=t}
-function setAudioButtonState(){
-  var btn=$('connectBtn');
-  if(!btn)return;
-  var connected=!!(pc&&(pc.connectionState==='connected'||pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed'));
-  if(connected){
-    isConnectingAudio=false;
-    btn.textContent='AUDIO CONECTADO';
-  }else if(isConnectingAudio){
-    btn.textContent='CONECTANDO AUDIO';
-  }else{
-    btn.textContent='AUDIO DESCONECTADO';
-  }
-}
-function send(type,value){var p={type:type,value:value,engine:'local',timestamp:Date.now()};if(window.FranklinLAN&&window.FranklinLAN.connected)window.FranklinLAN.send('command',p);else if(db)db.ref('reproductor_control/command').set(p);}
-function fmt(n){n=Number(n);if(!isFinite(n)||n<0)n=0;return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
-function listItems(){return Array.prototype.slice.call($('folders').querySelectorAll('button.item'));}
-function focusItem(index){var a=listItems();if(!a.length)return;focusIndex=Math.max(0,Math.min(index,a.length-1));a.forEach(function(b,i){b.classList.toggle('selected',i===focusIndex);});a[focusIndex].focus({preventScroll:true});a[focusIndex].scrollIntoView({block:'nearest',behavior:'smooth'});}
-function renderFolders(){var root=$('folders');root.innerHTML='';var names=Object.keys(folders).sort(function(a,b){return a.localeCompare(b,'es',{sensitivity:'base'});});
- if(activeFolder===null){$('libraryHeading').textContent='Biblioteca del teléfono';$('librarySub').textContent='Carpetas · usa ↑ ↓ y OK';$('backBtn').style.display='none';
-  names.forEach(function(name){var b=document.createElement('button');b.className='item';b.setAttribute('role','option');var left=document.createElement('span');left.className='item-name';left.textContent='📁  '+name;var right=document.createElement('span');right.className='item-meta';right.textContent=(folders[name]||[]).length+' pistas  ›';b.append(left,right);b.onclick=function(){activeFolder=name;focusIndex=0;renderFolders();focusItem(0);};root.appendChild(b);});
-  if(!names.length)root.innerHTML='<div class="empty">El teléfono aún no ha enviado su biblioteca.</div>';
- }else{$('libraryHeading').textContent=activeFolder;$('librarySub').textContent='Canciones · usa ↑ ↓ y OK';$('backBtn').style.display='inline-block';
-  (folders[activeFolder]||[]).forEach(function(p){var idx=tracks.findIndex(function(t){return t.nombre===p.nombre&&t.carpeta===activeFolder;});var b=document.createElement('button');b.className='item';b.setAttribute('role','option');var left=document.createElement('span');left.className='item-name';left.textContent='♫  '+String(p.nombre||'Pista').replace(/\.[^.]+$/,'');var right=document.createElement('span');right.className='item-meta';right.textContent='REPRODUCIR';b.append(left,right);b.onclick=function(){if(idx>=0)send('PLAY_TRACK',idx);};root.appendChild(b);});
-  if(!(folders[activeFolder]||[]).length)root.innerHTML='<div class="empty">Esta carpeta no contiene pistas.</div>';
- }
- focusIndex=0;var items=listItems();if(items.length){items.forEach(function(b,i){b.addEventListener('focus',function(){focusIndex=i;items.forEach(function(x,j){x.classList.toggle('selected',j===i);});});});focusItem(0);}else $('libraryPanel').focus();
-}
-$('backBtn').onclick=function(){activeFolder=null;focusIndex=0;renderFolders();focusItem(0);};
-function setupFirebase(){try{if(!window.firebase){status('● TV DESCONECTADO');return;}if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();
- db.ref('.info/connected').on('value',function(s){status(s.val()?'● TV CONECTADO':'● TV DESCONECTADO');});
- db.ref('reproductor_control/library').on('value',function(s){var d=s.val();if(d){folders=d.estructuraCarpetas||{};tracks=d.todasLasPistas||[];renderFolders();}});
- db.ref('reproductor_control/status').on('value',function(s){var d=s.val();if(!d)return;$('playingState').textContent=d.isPlaying?'REPRODUCIENDO':'EN PAUSA';$('trackTitle').textContent=(d.trackName||'Sin canción').replace(/\.[^.]+$/,'');$('play').textContent=d.isPlaying?'Ⅱ':'▶';$('currentTime').textContent=d.timeCurrent||'0:00';$('totalTime').textContent=d.timeTotal||'0:00';if(!$('progress').dataset.dragging)$('progress').value=d.progress||0;$('shuffle').classList.toggle('selected',!!d.isShuffle);$('repeat').classList.toggle('selected',!!d.repeatMode);updateTVMediaSession(d);});
- db.ref('reproductor_control/streamVolume').on('value',function(s){var d=s.val();if(d&&Number.isFinite(Number(d.value)))$('volume').value=Math.max(0,Math.min(1,Number(d.value)));});
- window.addEventListener('franklin:lan',function(ev){var m=ev.detail||{},d=m.payload;if(m.type==='rtc-answer'&&pc&&localRtcMode&&d){pc.setRemoteDescription(new RTCSessionDescription(d)).then(function(){ $('audioState').textContent='Teléfono enlazado por red local; recibiendo música.'; localIceQueue.splice(0).forEach(function(c){pc.addIceCandidate(new RTCIceCandidate(c)).catch(function(){});}); }).catch(function(e){console.warn(e);});}else if(m.type==='rtc-ice-phone'&&pc&&localRtcMode&&d){if(pc.remoteDescription)pc.addIceCandidate(new RTCIceCandidate(d)).catch(function(){});else localIceQueue.push(d);}else if(m.type==='library'&&d){folders=d.estructuraCarpetas||{};tracks=d.todasLasPistas||[];renderFolders();}else if(m.type==='status'&&d){$('playingState').textContent=d.isPlaying?'REPRODUCIENDO':'EN PAUSA';$('trackTitle').textContent=(d.trackName||'Sin canción').replace(/\.[^.]+$/,'');$('play').textContent=d.isPlaying?'Ⅱ':'▶';$('currentTime').textContent=d.timeCurrent||'0:00';$('totalTime').textContent=d.timeTotal||'0:00';if(!$('progress').dataset.dragging)$('progress').value=d.progress||0;$('shuffle').classList.toggle('selected',!!d.isShuffle);$('repeat').classList.toggle('selected',!!d.repeatMode);updateTVMediaSession(d);}else if(m.type==='streamVolume'&&d&&Number.isFinite(Number(d.value)))$('volume').value=Math.max(0,Math.min(1,Number(d.value)));});
- window.addEventListener('franklin:lan-status',function(ev){if(ev.detail&&ev.detail.connected)status('● TV CONECTADO');});
- }catch(e){status('● TV DESCONECTADO');}}
-function addTransceiver(kind,opts){return pc.addTransceiver(kind,opts);}
-function updateTVMediaSession(d){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:(d.trackName||'Music Franklin Pro').replace(/\.[^.]+$/,''),artist:'Music Franklin Pro',album:'Reproducción en TV',artwork:[{src:'./icons/icon-192.png',sizes:'192x192',type:'image/png'},{src:'./icons/icon-512.png',sizes:'512x512',type:'image/png'}]});navigator.mediaSession.playbackState=d.isPlaying?'playing':'paused';}catch(e){}}
-if('mediaSession' in navigator){[['play',function(){send('PLAY',null)}],['pause',function(){send('PAUSE',null)}],['previoustrack',function(){send('PREV',null)}],['nexttrack',function(){send('NEXT',null)}],['seekbackward',function(e){send('SEEK',Math.max(0,Number($('progress').value)-(e.seekOffset||10)))}],['seekforward',function(e){send('SEEK',Math.min(100,Number($('progress').value)+(e.seekOffset||10)))}]].forEach(function(x){try{navigator.mediaSession.setActionHandler(x[0],x[1]);}catch(e){}});}
-function stopAudioConnection(){
-  isConnectingAudio=false;
-  if(pc){try{pc.close();}catch(_){}pc=null;}
-  if($('remoteAudio').srcObject){
-    try{$('remoteAudio').srcObject.getTracks().forEach(function(t){t.stop();});}catch(_){}
-    $('remoteAudio').srcObject=null;
-  }
-  setAudioButtonState();
-  $('audioState').textContent='Audio desconectado.';
-}
-async function startAudio(){ $('connectBtn').disabled=true;isConnectingAudio=true;setAudioButtonState();try{if(!window.RTCPeerConnection)throw new Error('Este TV no es compatible con WebRTC. Actualiza su navegador.');if(!db&&!(window.FranklinLAN&&window.FranklinLAN.connected))throw new Error('No hay señalización disponible: conecta Firebase o el servidor local.');if(pc){pc.close();pc=null;}
- localRtcMode=!!(window.FranklinLAN&&window.FranklinLAN.connected);localIceQueue=[];
- pc=new RTCPeerConnection(localRtcMode?{iceServers:[]}:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});
- addTransceiver('audio',{direction:'recvonly'});addTransceiver('audio',{direction:'sendrecv'});
- pc.ontrack=function(ev){var stream=ev.streams&&ev.streams[0]||new MediaStream([ev.track]);if(ev.track.kind==='audio'&&ev.transceiver&&ev.transceiver.direction==='recvonly'){$('remoteAudio').srcObject=stream;$('remoteAudio').play().then(function(){isConnectingAudio=false;setAudioButtonState();$('audioState').textContent='Audio conectado por HDMI / salida de TV';}).catch(function(){isConnectingAudio=false;setAudioButtonState();$('audioState').textContent='Pulsa AUDIO CONECTADO para autorizar el audio del televisor.';});}};
- pc.onconnectionstatechange=function(){if(!pc){setAudioButtonState();return;}var st=pc.connectionState;if(st==='connected'){isConnectingAudio=false;}else if(st==='failed'||st==='closed'){isConnectingAudio=false;}setAudioButtonState();$('audioState').textContent=(localRtcMode?'LAN WebRTC: ':'Audio: ')+st;};
- pc.oniceconnectionstatechange=function(){if(!pc){setAudioButtonState();return;}var ist=pc.iceConnectionState;if(ist==='connected'||ist==='completed'){isConnectingAudio=false;}else if(ist==='failed'||ist==='closed'){isConnectingAudio=false;}setAudioButtonState();};
- pc.onicecandidate=function(ev){if(!ev.candidate)return;if(localRtcMode&&window.FranklinLAN)window.FranklinLAN.send('rtc-ice-tv',ev.candidate.toJSON());else if(db){var key=Date.now()+'_'+Math.random().toString(36).slice(2);db.ref('reproductor_control/audio/tvIce/'+key).set(ev.candidate.toJSON());}};
- var offer=await pc.createOffer();await pc.setLocalDescription(offer);
- if(localRtcMode){window.FranklinLAN.send('rtc-offer',{type:offer.type,sdp:offer.sdp});$('audioState').textContent='Oferta enviada por red local; esperando al teléfono…';}
- else {var base=db.ref('reproductor_control/audio');await base.child('answer').remove();await base.child('phoneIce').remove();await base.child('tvIce').remove();await base.child('offer').set({sdp:{type:offer.type,sdp:offer.sdp},timestamp:Date.now()});seenPhoneIce={};seenAnswer=false;
- base.child('answer').on('value',async function(s){var a=s.val();if(!a||seenAnswer||!pc||pc.signalingState==='closed')return;try{seenAnswer=true;await pc.setRemoteDescription(new RTCSessionDescription(a.sdp||a));$('audioState').textContent='Teléfono enlazado; recibiendo música.';}catch(e){seenAnswer=false;}});
- base.child('phoneIce').on('value',function(s){var all=s.val()||{};Object.keys(all).forEach(function(k){if(seenPhoneIce[k])return;seenPhoneIce[k]=true;try{pc.addIceCandidate(new RTCIceCandidate(all[k])).catch(function(){});}catch(e){}});});}
- setAudioButtonState();setTimeout(function(){if(pc&&pc.connectionState!=='connected'&&pc.iceConnectionState!=='connected'&&pc.iceConnectionState!=='completed'){isConnectingAudio=false;setAudioButtonState();}},9000);
- }catch(e){isConnectingAudio=false;$('audioState').textContent=e.message||'No se pudo conectar el audio';setAudioButtonState();$('connectBtn').disabled=false;}}
-$('connectBtn').onclick=function(){
-  var connected=!!(pc&&(pc.connectionState==='connected'||pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed'));
-  if(connected){stopAudioConnection();return;}
-  startAudio().finally(function(){$('connectBtn').disabled=false;setAudioButtonState();});
-};
-$('lanConfigBtn').onclick=function(){if(window.FranklinLAN)window.FranklinLAN.configure();};
-function setPlayerExpanded(force){
-  var next=typeof force==='boolean'?force:!document.body.classList.contains('player-expanded');
-  document.body.classList.toggle('player-expanded',next);
-  var btn=$('expandPlayerBtn');
-  if(btn){
-    btn.textContent=next?'⤢':'⛶';
-    btn.setAttribute('aria-pressed',next?'true':'false');
-    btn.title=next?'Volver a vista normal (biblioteca y controles)':'Ampliar controles a toda la TV';
-    btn.setAttribute('aria-label',btn.title);
-  }
-}
-$('expandPlayerBtn').onclick=function(){setPlayerExpanded();};
-$('play').onclick=function(){send('PLAY',null)};$('prev').onclick=function(){send('PREV',null)};$('next').onclick=function(){send('NEXT',null)};$('shuffle').onclick=function(){send('TOGGLE_SHUFFLE',null)};$('repeat').onclick=function(){send('TOGGLE_REPEAT',null)};
-$('volume').onchange=function(){var v=Math.max(0,Math.min(1,Number(this.value))),p={value:v,sender:'controller',timestamp:Date.now()};if(window.FranklinLAN&&window.FranklinLAN.connected)window.FranklinLAN.send('streamVolume',p);else if(db)db.ref('reproductor_control/streamVolume').set(p);};
-$('progress').onpointerdown=function(){this.dataset.dragging='1';};$('progress').onpointerup=function(){this.dataset.dragging='';send('SEEK',this.value);};$('progress').onchange=function(){this.dataset.dragging='';send('SEEK',this.value);};
-$('audioOnlyBtn').onclick=function(){document.body.classList.toggle('audio-only');this.textContent=document.body.classList.contains('audio-only')?'◻ MOSTRAR PANTALLA':'◼ SOLO AUDIO';};
-function visibleButtons(){return Array.prototype.slice.call(document.querySelectorAll('button:not(:disabled)')).filter(function(b){return b.offsetWidth>0&&b.offsetHeight>0;});}
-function keyHandler(e){
- var key=e.key,active=document.activeElement;
- var items=listItems(),controls=[$('shuffle'),$('prev'),$('play'),$('next'),$('repeat')];
- var inRange=active&&active.tagName==='INPUT';
- if(inRange&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(key)>=0)return;
- if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Enter',' ','Escape','Backspace','BrowserBack'].indexOf(key)>=0)e.preventDefault();
- var inLibrary=items.indexOf(active)>=0,ci=controls.indexOf(active);
- if(key==='ArrowDown'||key==='ArrowUp'){
-   if(inLibrary){focusItem(focusIndex+(key==='ArrowDown'?1:-1));return;}
-   if(ci>=0){if(key==='ArrowDown')$('volume').focus();else if(items.length)focusItem(0);else $('expandPlayerBtn').focus();return;}
-   if(key==='ArrowDown'){if(items.length)focusItem(0);else $('connectBtn').focus();}
-   else $('connectBtn').focus();return;
- }
- if(key==='ArrowRight'){
-   if(inLibrary){$('play').focus();return;}
-   if(ci>=0){controls[Math.min(controls.length-1,ci+1)].focus();return;}
-   if(active===$('connectBtn')){$('lanConfigBtn').focus();return;}
-   if(active===$('lanConfigBtn')){$('audioOnlyBtn').focus();return;}
-   $('play').focus();return;
- }
- if(key==='ArrowLeft'){
-   if(inLibrary){if(activeFolder!==null){activeFolder=null;renderFolders();focusItem(0);}return;}
-   if(ci>=0){if(ci>0)controls[ci-1].focus();else if(items.length)focusItem(0);else $('expandPlayerBtn').focus();return;}
-   if(active===$('audioOnlyBtn')){$('lanConfigBtn').focus();return;}
-   if(active===$('lanConfigBtn')){$('connectBtn').focus();return;}
-   $('connectBtn').focus();return;
- }
- if(key==='Enter'||key===' '){if(active&&active.tagName==='BUTTON'){active.click();return;}return;}
- if(key==='Escape'||key==='Backspace'||key==='BrowserBack'){
-   if(document.body.classList.contains('audio-only')){$('audioOnlyBtn').click();return;}
-   if(document.body.classList.contains('player-expanded')){setPlayerExpanded(false);$('expandPlayerBtn').focus();return;}
-   if(activeFolder!==null){activeFolder=null;renderFolders();focusItem(0);}else $('connectBtn').focus();return;
- }
- if(key==='MediaPlayPause')$('play').click();
- if(key==='MediaTrackNext')$('next').click();
- if(key==='MediaTrackPrevious')$('prev').click();
-}
-document.addEventListener('keydown',keyHandler);
-setAudioButtonState();setupFirebase();setTimeout(function(){if(!$('folders').querySelector('button'))$('connectBtn').focus();},600);
-})();
-</script>
-<script src="./local-sync.js"></script>
-<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(e){console.warn('PWA SW',e);});});</script>
+  <div id="app">
+    <header>
+      <div class="brand">MUSIC FRANKLIN PRO • TV</div>
+      <div class="topbar">
+        <button id="connectBtn" class="action-btn">🔗 CONECTAR Y ESCUCHAR</button>
+        <button id="micBtn" class="action-btn">🎙️ MICRÓFONO OFF</button>
+        <div class="mic-panel">
+          <span>Ganancia:</span>
+          <input id="micGain" type="range" min="0" max="200" value="100" />
+          <span id="micGainVal">100%</span>
+        </div>
+        <button id="audioOnlyBtn" class="action-btn">🌑 SOLO AUDIO</button>
+        <span id="statusBadge" class="status-pill">● SIN CONEXIÓN</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Panel Izquierdo: Biblioteca -->
+      <section id="libraryPanel" class="panel">
+        <div class="panel-head">
+          <h2 id="libraryHeading">Biblioteca del teléfono</h2>
+          <button id="backBtn">⬅ Volver a carpetas</button>
+        </div>
+        <div id="folders">
+          <div style="color: var(--muted); padding: 20px; text-align: center;">
+            Conecta el teléfono reproductor para cargar tus carpetas y canciones.
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel Derecho: Control de Reproducción -->
+      <section id="rightPanel" class="panel">
+        <div class="panel-head">
+          <h2>Control de reproducción</h2>
+          <div class="fullscreen-actions">
+            <button id="fullscreenBackBtn">⬅ Lista de canciones</button>
+            <button id="toggleFullscreenBtn">⛶ Pantalla completa</button>
+          </div>
+        </div>
+
+        <div class="player">
+          <div class="now-label">SONANDO AHORA</div>
+          <div id="trackTitle">Ninguna canción seleccionada</div>
+
+          <div class="progress-wrap">
+            <input id="progress" type="range" min="0" max="100" value="0" />
+            <div class="times">
+              <span id="curTime">0:00</span>
+              <span id="durTime">0:00</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="prevBtn" title="Anterior">⏮</button>
+            <button id="playBtn" class="primary" title="Reproducir / Pausar">▶</button>
+            <button id="nextBtn" title="Siguiente">⏭</button>
+          </div>
+        </div>
+
+        <div id="rightFooter">
+          Flechas: navegar • OK: seleccionar • Atrás: regresar
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Overlay Modo Solo Audio -->
+  <div id="audioOnlyOverlay">
+    <div class="audio-only-info" id="audioOnlyTrack">Modo Solo Audio activo</div>
+    <button id="exitAudioOnlyBtn">👁️ Salir de Solo Audio</button>
+  </div>
+
+  <audio id="remoteAudio" autoplay playsinline></audio>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Configuración Firebase (mantén tu apiKey y databaseURL si los personalizaste)
+      var firebaseConfig = {
+        apiKey: "AIzaSyCRO...",
+        databaseURL: "https://music-franklin-default-rtdb.firebaseio.com"
+      };
+
+      var db = null;
+      var pc = null;
+      var folders = {};
+      var activeFolder = null;
+      var currentTrackIndex = -1;
+      var isPlaying = false;
+      var micActive = false;
+      var micStream = null;
+      var audioCtx = null;
+      var gainNode = null;
+      var isFullscreenPlayer = false;
+      var isAudioOnly = false;
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      // Evitar que el botón "Atrás" del control remoto salga del navegador
+      function pushSafeHistoryState(stateName) {
+        try {
+          window.history.pushState({ view: stateName }, '', window.location.href);
+        } catch (e) {}
+      }
+
+      pushSafeHistoryState('home');
+
+      window.addEventListener('popstate', function () {
+        if (isAudioOnly) {
+          exitAudioOnly();
+          pushSafeHistoryState('home');
+          return;
+        }
+        if (isFullscreenPlayer) {
+          setFullscreenPlayer(false);
+          pushSafeHistoryState('home');
+          return;
+        }
+        if (activeFolder !== null) {
+          activeFolder = null;
+          renderFolders();
+          pushSafeHistoryState('home');
+          return;
+        }
+        // Si ya está en la vista principal, re-empujar estado para evitar cierre accidental del navegador
+        pushSafeHistoryState('home');
+      });
+
+      function setStatus(text, connected) {
+        var badge = $('statusBadge');
+        badge.textContent = (connected ? '● ' : '○ ') + text;
+        badge.style.color = connected ? '#4ade80' : '#94a3b8';
+        badge.style.borderColor = connected ? 'rgba(74, 222, 128, 0.4)' : 'rgba(255,255,255,0.12)';
+      }
+
+      function sendCommand(type, value) {
+        if (!db) return;
+        db.ref('reproductor_control/command').set({
+          type: type,
+          value: value !== undefined ? value : null,
+          ts: Date.now()
+        });
+      }
+
+      function fmtTime(sec) {
+        sec = Math.floor(Number(sec) || 0);
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      // Renderizar carpetas y canciones
+      function renderFolders() {
+        var root = $('folders');
+        root.innerHTML = '';
+
+        if (activeFolder === null) {
+          $('libraryHeading').textContent = 'Biblioteca del teléfono';
+          $('backBtn').style.display = 'none';
+
+          var names = Object.keys(folders);
+          if (!names.length) {
+            root.innerHTML = '<div style="color: var(--muted); padding: 20px; text-align: center;">Esperando biblioteca del teléfono...</div>';
+            return;
+          }
+
+          names.forEach(function (name) {
+            var count = (folders[name] || []).length;
+            var btn = document.createElement('button');
+            btn.className = 'item';
+            btn.innerHTML = '<span>📁 ' + name + '</span><span class="badge">' + count + ' pistas ›</span>';
+            btn.onclick = function () {
+              activeFolder = name;
+              pushSafeHistoryState('folder');
+              renderFolders();
+              var firstItem = root.querySelector('.item');
+              if (firstItem) firstItem.focus();
+            };
+            root.appendChild(btn);
+          });
+        } else {
+          $('libraryHeading').textContent = '📁 ' + activeFolder;
+          $('backBtn').style.display = 'inline-block';
+
+          var tracks = folders[activeFolder] || [];
+          tracks.forEach(function (track, idx) {
+            var title = typeof track === 'string' ? track : (track.name || track.title || ('Pista ' + (idx + 1)));
+            var btn = document.createElement('button');
+            btn.className = 'item' + (idx === currentTrackIndex ? ' selected' : '');
+            btn.innerHTML = '<span>🎵 ' + title + '</span><span class="badge">' + (idx + 1) + '</span>';
+            btn.onclick = function () {
+              currentTrackIndex = idx;
+              sendCommand('playTrack', { folder: activeFolder, index: idx });
+              renderFolders();
+            };
+            root.appendChild(btn);
+          });
+        }
+      }
+
+      $('backBtn').onclick = function () {
+        activeFolder = null;
+        renderFolders();
+        var first = $('folders').querySelector('.item');
+        if (first) first.focus();
+      };
+
+      // Control de Pantalla Completa del Reproductor (100% TV)
+      function setFullscreenPlayer(enable) {
+        isFullscreenPlayer = !!enable;
+        var panel = $('rightPanel');
+        var toggleBtn = $('toggleFullscreenBtn');
+
+        if (isFullscreenPlayer) {
+          panel.classList.add('fullscreen-player');
+          toggleBtn.textContent = '🗗 Minimizar';
+          pushSafeHistoryState('fullscreen');
+          setTimeout(function () { $('playBtn').focus(); }, 50);
+        } else {
+          panel.classList.remove('fullscreen-player');
+          toggleBtn.textContent = '⛶ Pantalla completa';
+          setTimeout(function () { toggleBtn.focus(); }, 50);
+        }
+      }
+
+      $('toggleFullscreenBtn').onclick = function () {
+        setFullscreenPlayer(!isFullscreenPlayer);
+      };
+
+      $('fullscreenBackBtn').onclick = function () {
+        setFullscreenPlayer(false);
+        var target = $('folders').querySelector('.item.selected') || $('folders').querySelector('.item');
+        if (target) target.focus();
+      };
+
+      // Modo Solo Audio (Pantalla negra con botón de salida y soporte botón Atrás)
+      function enterAudioOnly() {
+        isAudioOnly = true;
+        $('audioOnlyTrack').textContent = 'Sonando: ' + $('trackTitle').textContent;
+        $('audioOnlyOverlay').classList.add('active');
+        pushSafeHistoryState('audioOnly');
+        setTimeout(function () {
+          $('exitAudioOnlyBtn').focus();
+        }, 60);
+      }
+
+      function exitAudioOnly() {
+        isAudioOnly = false;
+        $('audioOnlyOverlay').classList.remove('active');
+        setTimeout(function () {
+          $('audioOnlyBtn').focus();
+        }, 60);
+      }
+
+      $('audioOnlyBtn').onclick = enterAudioOnly;
+      $('exitAudioOnlyBtn').onclick = exitAudioOnly;
+
+      // Controles de reproducción
+      $('playBtn').onclick = function () {
+        sendCommand(isPlaying ? 'pause' : 'play');
+      };
+
+      $('prevBtn').onclick = function () {
+        sendCommand('prev');
+      };
+
+      $('nextBtn').onclick = function () {
+        sendCommand('next');
+      };
+
+      $('progress').onchange = function () {
+        sendCommand('seek', Number(this.value));
+      };
+
+      // Micrófono en vivo hacia el teléfono/parlantes
+      $('micGain').oninput = function () {
+        var val = Number(this.value);
+        $('micGainVal').textContent = val + '%';
+        if (gainNode) gainNode.gain.value = val / 100;
+      };
+
+      $('micBtn').onclick = async function () {
+        if (!micActive) {
+          try {
+            micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            var source = audioCtx.createMediaStreamSource(micStream);
+            gainNode = audioCtx.createGain();
+            gainNode.gain.value = Number($('micGain').value) / 100;
+            var dest = audioCtx.createMediaStreamDestination();
+            source.connect(gainNode);
+            gainNode.connect(dest);
+
+            if (pc) {
+              dest.stream.getAudioTracks().forEach(function (t) {
+                pc.addTrack(t, dest.stream);
+              });
+            }
+
+            micActive = true;
+            $('micBtn').classList.add('active');
+            $('micBtn').textContent = '🎙️ MICRÓFONO ON';
+          } catch (err) {
+            alert('No se pudo activar el micrófono: ' + err.message);
+          }
+        } else {
+          if (micStream) micStream.getTracks().forEach(function (t) { t.stop(); });
+          if (audioCtx) audioCtx.close();
+          micActive = false;
+          $('micBtn').classList.remove('active');
+          $('micBtn').textContent = '🎙️ MICRÓFONO OFF';
+        }
+      };
+
+      // Conexión Firebase y WebRTC
+      function setupFirebase() {
+        try {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+          }
+          db = firebase.database();
+
+          db.ref('.info/connected').on('value', function (snap) {
+            setStatus(snap.val() ? 'TV BOX CONECTADO' : 'SIN CONEXIÓN', !!snap.val());
+          });
+
+          db.ref('reproductor_control/library').on('value', function (snap) {
+            folders = snap.val() || {};
+            renderFolders();
+          });
+
+          db.ref('reproductor_control/status').on('value', function (snap) {
+            var st = snap.val();
+            if (!st) return;
+            if (st.title) {
+              $('trackTitle').textContent = st.title;
+              $('audioOnlyTrack').textContent = 'Sonando: ' + st.title;
+            }
+            isPlaying = !!st.playing;
+            $('playBtn').textContent = isPlaying ? '⏸' : '▶';
+            if (st.duration) {
+              $('progress').max = st.duration;
+              $('durTime').textContent = fmtTime(st.duration);
+            }
+            if (st.currentTime !== undefined) {
+              $('progress').value = st.currentTime;
+              $('curTime').textContent = fmtTime(st.currentTime);
+            }
+          });
+        } catch (e) {
+          setStatus('ERROR FIREBASE', false);
+        }
+      }
+
+      async function connectAudioStream() {
+        if (!db) setupFirebase();
+        setStatus('CONECTANDO AUDIO...', false);
+
+        pc = new RTCPeerConnection({
+          iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+        });
+
+        pc.addTransceiver('audio', { direction: 'recvonly' });
+
+        pc.ontrack = function (ev) {
+          var audioEl = $('remoteAudio');
+          if (ev.streams && ev.streams[0]) {
+            audioEl.srcObject = ev.streams[0];
+            audioEl.play().catch(function () {});
+            setStatus('AUDIO CONECTADO', true);
+          }
+        };
+
+        pc.onicecandidate = function (ev) {
+          if (ev.candidate) {
+            db.ref('webrtc/tv_candidates').push(ev.candidate.toJSON());
+          }
+        };
+
+        var offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        await db.ref('webrtc/offer').set({ sdp: offer.sdp, type: offer.type });
+
+        db.ref('webrtc/answer').on('value', async function (snap) {
+          var ans = snap.val();
+          if (ans && pc.signalingState !== 'stable') {
+            await pc.setRemoteDescription(new RTCSessionDescription(ans));
+          }
+        });
+
+        db.ref('webrtc/phone_candidates').on('child_added', async function (snap) {
+          var cand = snap.val();
+          if (cand) {
+            try { await pc.addIceCandidate(new RTCIceCandidate(cand)); } catch (e) {}
+          }
+        });
+      }
+
+      $('connectBtn').onclick = connectAudioStream;
+
+      // Navegación con control remoto de TV (D-Pad y tecla Atrás)
+      document.addEventListener('keydown', function (e) {
+        var key = e.key;
+
+        // Interceptar botón Atrás del control remoto de TV
+        if (key === 'Escape' || key === 'Backspace' || key === 'BrowserBack' || e.keyCode === 4 || e.keyCode === 27 || e.keyCode === 8) {
+          // No bloquear Backspace si estuviera escribiendo en un input de texto
+          if (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.type === 'text') {
+            return;
+          }
+
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (isAudioOnly) {
+            exitAudioOnly();
+            return;
+          }
+          if (isFullscreenPlayer) {
+            setFullscreenPlayer(false);
+            return;
+          }
+          if (activeFolder !== null) {
+            activeFolder = null;
+            renderFolders();
+            var first = $('folders').querySelector('.item');
+            if (first) first.focus();
+            return;
+          }
+          return;
+        }
+
+        // Si está en modo Solo Audio, cualquier tecla OK/Enter saca de Solo Audio
+        if (isAudioOnly) {
+          if (key === 'Enter' || key === ' ') {
+            e.preventDefault();
+            exitAudioOnly();
+          }
+          return;
+        }
+
+        // Navegación por lista con flechas Arriba/Abajo
+        var items = Array.from($('folders').querySelectorAll('.item'));
+        var idx = items.indexOf(document.activeElement);
+
+        if (key === 'ArrowDown' && idx !== -1) {
+          e.preventDefault();
+          if (idx + 1 < items.length) items[idx + 1].focus();
+        } else if (key === 'ArrowUp' && idx !== -1) {
+          e.preventDefault();
+          if (idx - 1 >= 0) items[idx - 1].focus();
+          else $('connectBtn').focus();
+        } else if (key === 'ArrowRight' && idx !== -1) {
+          e.preventDefault();
+          $('playBtn').focus();
+        } else if (key === 'ArrowLeft' && !isFullscreenPlayer) {
+          var active = document.activeElement;
+          if (active === $('prevBtn') || active === $('playBtn') || active === $('toggleFullscreenBtn')) {
+            e.preventDefault();
+            if (items.length) items[0].focus();
+          }
+        } else if (key === 'MediaPlayPause') {
+          e.preventDefault();
+          $('playBtn').click();
+        } else if (key === 'MediaTrackNext') {
+          e.preventDefault();
+          $('nextBtn').click();
+        } else if (key === 'MediaTrackPrevious') {
+          e.preventDefault();
+          $('prevBtn').click();
+        }
+      });
+
+      setupFirebase();
+      setTimeout(function () {
+        $('connectBtn').focus();
+      }, 200);
+    })();
+  </script>
 </body>
 </html>
