@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta name="theme-color" content="#071426"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><link rel="manifest" href="./manifest-phone.json"/><link rel="apple-touch-icon" href="./icons/icon-192.png"/>
+<title>Music Franklin Pro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style id="franklin-combined-styles">
+        body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+:root {
+            --primary-color: #22d3ee;
+            --bg-color: #0b0f19;
+            --panel-bg: rgba(22, 30, 49, 0.7);
+        }
+
+        html, body {
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100dvh;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #ffffff;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 10px; }
+
+        #file-list::-webkit-scrollbar, .hide-scroll::-webkit-scrollbar { display: none !important; }
+        #file-list, .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .smooth-marquee-container { overflow: hidden; white-space: nowrap; width: 100%; position: relative; }
+        .smooth-marquee-content { display: inline-block; padding-left: 100%; animation: marqueeSmooth 15s linear infinite; }
+        @keyframes marqueeSmooth { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+@keyframes marqueeWavyPro {
+            0% { transform: translate3d(0, 0, 0) translateY(0px) skewX(0deg); }
+            25% { transform: translate3d(-25%, 0, 0) translateY(-6px) skewX(-3deg); }
+            50% { transform: translate3d(-50%, 0, 0) translateY(6px) skewX(3deg); }
+            75% { transform: translate3d(-75%, 0, 0) translateY(-5px) skewX(-2deg); }
+            100% { transform: translate3d(-100%, 0, 0) translateY(0px) skewX(0deg); }
+        }
+
+        .rainbow-neon-text {
+            font-weight: 900; background-image: linear-gradient(90deg, #ff007f, #00f0ff, #ad00ff, #00ff66, #ff007f);
+            background-size: 400% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: spectrumShift 8s linear infinite; filter: drop-shadow(0 0 10px rgba(255, 0, 127, 0.45));
+        }
+        @keyframes spectrumShift { 0% { background-position: 0% 50%; } 100% { background-position: 400% 50%; } }
+
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; height: 20px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%;
+            background: #ffffff; cursor: pointer; margin-top: -5px; box-shadow: 0 0 8px var(--primary-color); transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:active { transform: scale(1.3); }
+
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.1); border-left-color: var(--primary-color); border-radius: 50%;
+            width: 50px; height: 50px; animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .glass-panel { background: var(--panel-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
+
+        .view-section { display: none; position: absolute; inset: 0; height: 100%; width: 100%; animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+        .view-section.active { display: flex !important; flex-direction: column !important; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+        .touch-target { min-height: 40px; min-width: 40px; }
+        
+        @keyframes blinkWarning { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; color: #ef4444; } }
+        .offline-pulse { animation: blinkWarning 2s infinite; }
+
+:root{--primary-color:#22d3ee;--bg-color:#070b16;--panel-bg:rgba(15,23,42,.82);--fp-line:rgba(148,163,184,.16);--fp-glow:0 0 28px rgba(34,211,238,.16)}
+        html,body{background:#070b16!important}
+        body{color:#eaf3ff;background:radial-gradient(ellipse at 12% -8%,rgba(14,165,233,.20),transparent 38%),radial-gradient(ellipse at 92% 18%,rgba(124,58,237,.16),transparent 34%),linear-gradient(145deg,#070b16 0%,#0a1020 52%,#080d19 100%)!important;letter-spacing:.01em}
+        body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(148,163,184,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.025) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 78%)}
+        #main-header{background:rgba(8,14,29,.90)!important;border:0!important;border-bottom:1px solid var(--fp-line)!important;box-shadow:0 12px 35px rgba(0,0,0,.25);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding-top:max(10px,env(safe-area-inset-top))!important}
+        #logo-icon{color:#22d3ee!important;filter:drop-shadow(0 0 10px rgba(34,211,238,.65))}
+        #app-title{background-image:linear-gradient(100deg,#fff 0%,#a5f3fc 48%,#a78bfa 100%)!important;letter-spacing:.08em}
+        #main-header .bg-slate-950\/80{background:rgba(30,41,59,.72)!important;border-color:var(--fp-line)!important}
+        #role-player-btn.bg-pink-500{background:linear-gradient(110deg,#0891b2,#6366f1)!important;box-shadow:0 4px 18px rgba(34,211,238,.22)}
+        .glass-panel{background:rgba(12,20,38,.86)!important;border:1px solid rgba(148,163,184,.15)!important;box-shadow:0 18px 45px rgba(0,0,0,.26);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+        #view-library>div:first-child{background:rgba(12,20,38,.78)!important;border-bottom:1px solid var(--fp-line)!important;padding:12px 14px!important}
+        #sd-folder-picker-btn{background:linear-gradient(110deg,#0891b2,#4f46e5)!important;border:1px solid rgba(165,243,252,.25);border-radius:14px!important;box-shadow:0 8px 24px rgba(8,145,178,.22)!important}
+        #file-list{padding:14px!important}
+        #file-list>*:not(#sd-placeholder-box){border:1px solid rgba(148,163,184,.13);border-radius:16px;background:linear-gradient(135deg,rgba(30,41,59,.76),rgba(15,23,42,.72));box-shadow:0 8px 24px rgba(0,0,0,.14)}
+        #sd-placeholder-box>div{background:linear-gradient(145deg,rgba(8,145,178,.18),rgba(99,102,241,.16))!important;border:1px solid rgba(103,232,249,.2);box-shadow:var(--fp-glow)}
+        #sd-placeholder-box button{background:linear-gradient(110deg,#0e7490,#4338ca)!important;border:1px solid rgba(165,243,252,.22);border-radius:14px!important}
+        #mini-player{background:rgba(9,16,32,.97)!important;border-top:1px solid rgba(34,211,238,.28)!important;border-radius:20px 20px 0 0;box-shadow:0 -10px 32px rgba(0,0,0,.48)!important}
+        #mini-player button:has(#mini-play-icon){background:linear-gradient(135deg,#67e8f9,#818cf8)!important;color:#07111f!important;box-shadow:0 0 20px rgba(34,211,238,.28)}
+        #view-player{background:linear-gradient(180deg,#080e1d,#050914)!important}
+        #swipe-area-player{background:radial-gradient(ellipse at center,rgba(15,42,68,.32),#030712 72%)!important}
+        #player-bottom-bar{background:linear-gradient(180deg,rgba(13,22,41,.97),rgba(5,10,22,.99))!important;border-top:1px solid rgba(34,211,238,.16);border-radius:24px 24px 0 0;padding-top:18px!important;box-shadow:0 -18px 48px rgba(0,0,0,.34)!important}
+        #player-bottom-bar button[onclick*="togglePlay"]{background:linear-gradient(135deg,#67e8f9,#818cf8)!important;color:#07111f!important;box-shadow:0 0 30px rgba(34,211,238,.3)!important}
+        #btn-shuffle:hover,#btn-repeat:hover{color:#67e8f9!important}
+        input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,rgba(34,211,238,.55),rgba(129,140,248,.35))!important;border-radius:99px;height:5px}
+        input[type=range]::-webkit-slider-thumb{background:#e0f2fe!important;box-shadow:0 0 0 4px rgba(34,211,238,.16),0 0 14px rgba(34,211,238,.8)!important}
+        input[type=range]{accent-color:#22d3ee}
+        #settings-modal{background:rgba(2,6,18,.84)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+        #settings-modal>div{background:linear-gradient(155deg,rgba(17,27,49,.98),rgba(7,13,27,.99))!important;border:1px solid rgba(103,232,249,.18)!important;border-radius:26px!important;box-shadow:0 24px 80px rgba(0,0,0,.62),0 0 35px rgba(34,211,238,.08)!important}
+        #settings-modal .bg-slate-950\/50,#settings-modal .bg-black\/20{background:rgba(3,9,22,.55)!important;border-color:var(--fp-line)!important;border-radius:16px!important}
+        #settings-modal button[onclick*="history.back"]{background:linear-gradient(110deg,#0891b2,#4f46e5)!important;box-shadow:0 8px 24px rgba(8,145,178,.2)}
+        #loading-overlay{background:rgba(3,8,20,.95)!important}
+        .loader{border-left-color:#22d3ee!important;border-top-color:rgba(129,140,248,.6)!important}
+        #offline-overlay{background:rgba(3,8,20,.97)!important}
+        button{-webkit-tap-highlight-color:transparent}
+
+:root{--fp-glow:0 0 26px rgba(45,212,191,.13)}
+        body{background-color:#071426!important;background-image:radial-gradient(ellipse at 12% 8%,rgba(8,145,178,.15),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(99,102,241,.14),transparent 36%),linear-gradient(145deg,#071426,#080d1b 55%,#111126)!important}
+        #main-header{background:rgba(5,13,27,.88)!important;backdrop-filter:blur(22px)!important;border-bottom:1px solid rgba(94,234,212,.16)!important}
+        #sd-folder-picker-btn{border-radius:16px!important;box-shadow:0 10px 26px rgba(6,182,212,.16)!important}
+        #file-list .cancion-item-ui{border-radius:18px!important;margin-bottom:7px!important;background:linear-gradient(115deg,rgba(24,39,62,.88),rgba(13,24,42,.92))!important;border:1px solid rgba(148,163,184,.11)!important}
+        #view-player #swipe-area-player{background:radial-gradient(ellipse at 50% 45%,rgba(13,148,136,.12),rgba(4,9,20,.96) 72%)!important}
+        #player-bottom-bar{border-top:1px solid rgba(94,234,212,.2)!important;background:linear-gradient(160deg,rgba(9,20,38,.98),rgba(6,11,23,.99))!important}
+        #settings-modal>div{background:linear-gradient(145deg,rgba(18,32,54,.99),rgba(7,14,29,.99))!important;border:1px solid rgba(94,234,212,.2)!important}
+        #folder-tools{border-radius:18px!important}
+
+#franklin-music-only-screen {
+            position: fixed; inset: 0; z-index: 99999; display: none;
+            background: #010101; opacity: 1; touch-action: none;
+            -webkit-user-select: none; user-select: none;
+        }
+        body.franklin-music-only #franklin-music-only-screen { display: block; }
+        body.franklin-music-only { background: #010101 !important; }
+        body.franklin-music-only > *:not(#main-audio):not(#franklin-music-only-screen) {
+            visibility: hidden !important;
+        }
+        body.franklin-music-only #main-audio { visibility: visible !important; }
+        body.franklin-tv-mode { overflow: hidden !important; }
+        body.franklin-tv-mode #main-header { padding: 22px 34px !important; min-height: 88px; }
+        body.franklin-tv-mode #app-title { font-size: clamp(22px, 2.2vw, 38px) !important; }
+        body.franklin-tv-mode #main-header button { min-width: 54px; min-height: 54px; font-size: 20px; }
+        body.franklin-tv-mode #role-player-btn,
+        body.franklin-tv-mode #role-controller-btn { font-size: 17px !important; padding: 14px 22px !important; }
+        body.franklin-tv-mode #view-library > div:first-child { padding: 22px 30px !important; }
+        body.franklin-tv-mode #current-path-display { font-size: 18px !important; }
+        body.franklin-tv-mode #sd-folder-picker-btn { font-size: 17px !important; padding: 18px 28px !important; }
+        body.franklin-tv-mode #file-list { padding: 26px 32px !important; gap: 16px !important; }
+body.franklin-tv-mode #file-list .cancion-item-ui { min-height: 82px !important; font-size: 19px !important; }
+        body.franklin-tv-mode #mini-player { padding: 18px 26px !important; min-height: 94px; }
+        body.franklin-tv-mode #mini-player button { min-width: 54px; min-height: 54px; font-size: 22px; }
+        body.franklin-tv-mode #player-bottom-bar { padding: 30px 7vw 46px !important; gap: 20px !important; }
+        body.franklin-tv-mode #full-title { font-size: clamp(24px, 2.5vw, 42px) !important; }
+        body.franklin-tv-mode #player-bottom-bar button { min-width: 62px; min-height: 62px; }
+        body.franklin-tv-mode #player-bottom-bar button.w-16 { width: 88px !important; height: 88px !important; }
+        body.franklin-tv-mode #settings-modal > div { max-width: 900px !important; max-height: 90vh !important; padding: 34px !important; }
+        body.franklin-tv-mode #settings-modal { font-size: 17px; }
+        body.franklin-tv-mode button, body.franklin-tv-mode select, body.franklin-tv-mode input { outline-offset: 5px; }
+        body.franklin-tv-mode :focus-visible { outline: 3px solid #67e8f9 !important; box-shadow: 0 0 0 6px rgba(103,232,249,.18) !important; }
+
+#main-header{padding:11px 16px!important;background:linear-gradient(110deg,rgba(9,18,35,.96),rgba(15,29,52,.92))!important;border-bottom:1px solid rgba(34,211,238,.18)!important}
+      #role-player-btn,#role-controller-btn{padding:8px 12px!important;border-radius:999px!important;letter-spacing:.02em}
+      #main-header button.touch-target{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.12)}
+      #settings-modal>div{border-radius:25px!important}
+      #loading-overlay{background:rgba(2,7,18,.94)!important;backdrop-filter:blur(18px)}
+      #swipe-area-player{touch-action:pan-x;}
+      #media-visual-container{user-select:none;-webkit-user-select:none}
+
+#view-player #player-top-bar{display:none!important}
+        #view-player #swipe-area-player{border:0!important;flex:1 1 auto!important;min-height:0!important}
+        #folder-tools{box-shadow:0 10px 30px rgba(0,0,0,.28)}
+        #file-list.folder-compact .cancion-item-ui{padding:8px 12px;min-height:42px}
+
+:root{--franklin-user-bg:#071426}
+        #view-library,#view-player,main{background:transparent!important}
+        #folder-tools{margin-top:10px!important;margin-bottom:6px!important;background:linear-gradient(135deg,rgba(10,20,38,.94),rgba(19,29,52,.92))!important;border-color:rgba(103,232,249,.18)!important;box-shadow:0 12px 35px rgba(0,0,0,.22)}
+        #folder-tools #opened-folder-name{letter-spacing:.2em;text-shadow:0 0 18px rgba(103,232,249,.22)}
+
+#view-library #file-list{
+            flex:1 1 auto!important;
+            min-height:0!important;
+            padding-bottom:110px!important;
+            scroll-padding-bottom:120px!important;
+        }
+        #view-library #mini-player{
+            position:relative!important;
+            inset:auto!important;
+            bottom:auto!important;
+            left:auto!important;
+            width:100%!important;
+            flex:0 0 auto!important;
+            margin-top:auto!important;
+            display:flex!important;
+            z-index:40!important;
+            border-radius:20px 20px 0 0!important;
+        }
+        #view-library #mini-player.hidden{display:none!important}
+        #file-list, #file-list *{scrollbar-width:none!important}
+        #file-list::-webkit-scrollbar,#view-library::-webkit-scrollbar{display:none!important;width:0!important}
+        #file-list .cancion-item-ui{
+            background:rgba(24,39,62,0.45)!important;
+            border:1px solid rgba(148,163,184,0.12)!important;
+            backdrop-filter:blur(10px)!important;
+        }
+        #file-list .cancion-item-ui.is-current-track{
+            background:linear-gradient(100deg,rgba(6,182,212,.35),rgba(99,102,241,.25))!important;
+            border:1px solid rgba(103,232,249,.85)!important;border-left:5px solid #67e8f9!important;
+            box-shadow:0 0 0 1px rgba(34,211,238,.2),0 8px 24px rgba(8,145,178,.25)!important;
+        }
+        #file-list .cancion-item-ui.is-current-track span{color:#a5f3fc!important}
+            content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+            background-image:var(--franklin-bg-image,none);background-color:var(--franklin-user-bg,#071426);
+            background-size:cover;background-position:center;background-repeat:no-repeat;
+        }
+            background: rgba(12, 20, 38, 0.42) !important;
+            backdrop-filter: blur(14px) !important;
+            -webkit-backdrop-filter: blur(14px) !important;
+            border-color: rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.18) !important;
+        }
+        #media-overlay-controls{opacity:1!important;pointer-events:auto!important;}
+
+/* Controles compactos de volumen y progreso de escaneo */
+#loading-progress-wrap{width:min(82vw,320px);margin-top:18px}
+#loading-progress-track{height:8px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.08)}
+#loading-progress-bar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#818cf8);transition:width .22s ease;box-shadow:0 0 12px rgba(34,211,238,.4)}
+#loading-progress-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:11px;color:#cbd5e1}
+
+
+#volume-header-wrap{position:relative;display:flex;align-items:center}
+#volume-header-btn{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(34,211,238,.10);border:1px solid rgba(103,232,249,.25);color:#a5f3fc;flex-shrink:0}
+#volume-header-wrap #volume-float-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:100;width:150px;padding:10px 12px;border-radius:12px;background:rgba(8,18,35,.97);border:1px solid rgba(103,232,249,.25);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#volume-header-wrap #volume-float-panel input{height:18px;width:100%}
+#local-mute-btn{width:34px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
+#local-volume-popover{
+            position:fixed;left:12px;right:auto;top:auto;
+            bottom:calc(138px + env(safe-area-inset-bottom));
+            transform:none;z-index:70;width:58px;height:164px;
+            padding:10px 8px;border-radius:16px;
+            background:rgba(8,18,35,.97);border:1px solid rgba(103,232,249,.32);
+            box-shadow:0 8px 24px rgba(0,0,0,.48);
+            display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+        }
+        #local-volume-popover.hidden{display:none!important}
+        #local-volume-popover .local-volume-range-wrap{
+            position:relative;width:28px;height:116px;display:flex;
+            align-items:center;justify-content:center;overflow:visible;
+        }
+        #local-volume-popover input{
+            position:absolute;width:112px;height:22px;max-width:none;
+            transform:rotate(-90deg);transform-origin:center;
+            touch-action:pan-x;
+        }
+        #local-volume-percent{font-size:10px;min-width:34px;color:#cffafe;text-align:center;font-variant-numeric:tabular-nums}
+
+
+.audio-cover-placeholder{width:min(66vw,310px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:24px;background:linear-gradient(145deg,#18263d,#080e1b);border:1px solid rgba(148,163,184,.16);box-shadow:0 18px 48px rgba(0,0,0,.4)}
+.audio-cover-placeholder.hidden{display:none}
+.audio-cover-disc{width:58%;height:58%;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#0b1220 0 12%,#263b56 13% 16%,#0b1220 17% 100%);border:1px solid rgba(103,232,249,.3);color:#a5f3fc;font-size:clamp(34px,10vw,58px);box-shadow:0 0 28px rgba(34,211,238,.13)}
+
+/* Micrófono universal: panel de nivel compacto bajo el botón, sin mover la cabecera */
+#mic-volume-panel {
+  position:absolute; right:0; top:calc(100% + 9px); z-index:1200;
+  width:min(238px, calc(100vw - 24px)); padding:13px 14px 11px;
+  border:1px solid rgba(34,211,238,.38); border-radius:16px;
+  background:linear-gradient(145deg,rgba(8,22,39,.98),rgba(15,23,42,.98));
+  box-shadow:0 14px 38px rgba(0,0,0,.48),0 0 22px rgba(34,211,238,.10);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+}
+#mic-volume-panel input[type="range"] { width:100%; accent-color:#22d3ee; cursor:pointer; touch-action:pan-x; }
+#btn-mic-transmit { touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+
+</style>
+</head>
+<body class="flex flex-col w-screen select-none">
+<audio id="main-audio"></audio>
+<audio autoplay="" id="remote-audio-output" playsinline="" style="display:none"></audio>
+<audio autoplay="" id="remote-mic-output" playsinline="" style="display:none"></audio>
+<div aria-hidden="true" id="franklin-music-only-screen"></div>
+<input class="hidden" directory="" id="fallback-folder-picker" multiple="" onchange="procesarCarpetaFallback(this.files)" type="file" webkitdirectory=""/>
+<div class="absolute top-20 left-4 z-40 flex flex-col gap-2 pointer-events-none" id="floating-timers">
+<div class="hidden bg-rose-500/90 text-white text-[10px] font-bold px-3 py-1.5 rounded-full border border-white/20 backdrop-blur-md shadow-[0_0_15px_rgba(244,63,94,0.4)] flex items-center gap-2" id="float-sleep-timer">
+<i class="fas fa-moon animate-pulse"></i> <span class="tracking-widest" id="float-sleep-text">00:00:00</span>
+</div>
+<div class="hidden bg-emerald-500/90 text-white text-[10px] font-bold px-3 py-1.5 rounded-full border border-white/20 backdrop-blur-md shadow-[0_0_15px_rgba(16,185,129,0.4)] flex items-center gap-2" id="float-auto-timer">
+<i class="fas fa-play animate-pulse"></i> <span class="tracking-widest" id="float-auto-text">00:00:00</span>
+</div>
+</div>
+<div class="fixed inset-0 bg-slate-950/95 z-[999] hidden flex-col items-center justify-center backdrop-blur-md transition-opacity duration-300" id="offline-overlay">
+<i class="fas fa-wifi-slash text-6xl text-rose-500 mb-6 offline-pulse"></i>
+<h2 class="text-2xl font-black text-white tracking-widest mb-2 text-center">FUERA DE LÍNEA</h2>
+<p class="text-gray-400 text-sm text-center max-w-xs">Conexión a internet no disponible. Las funciones que requieren conexión están temporalmente desactivadas.</p>
+<button class="mt-8 bg-slate-800 hover:bg-slate-700 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all active:scale-95 border border-white/10" onclick="checkNetwork()">
+<i class="fas fa-sync-alt mr-2"></i> Reintentar Conexión
+        </button>
+</div>
+<header class="glass-panel flex flex-wrap justify-between items-center px-3 py-2 z-20 shrink-0 relative gap-2" id="main-header">
+<div class="flex items-center gap-2.5 z-10 overflow-hidden shrink">
+<i class="fas fa-compact-disc text-2xl" id="logo-icon" style="color: var(--primary-color);"></i>
+<h1 class="text-sm sm:text-xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-gray-400 truncate" id="app-title">Music Franklin Pro</h1>
+</div>
+<div class="flex bg-slate-950/80 rounded-full p-1 border border-white/10 text-[10px] sm:text-xs font-bold z-10 shadow-lg shrink-0">
+<button class="px-2 sm:px-3 py-1 rounded-full transition-all bg-pink-500 text-white flex items-center" id="role-player-btn" onclick="switchRole('controlled')">
+<i class="fas fa-play-circle sm:mr-1 text-sm sm:text-xs"></i> <span class="hidden sm:inline ml-1">Reproductor</span>
+</button>
+<button class="px-2 sm:px-3 py-1 rounded-full transition-all text-gray-400 flex items-center" id="role-controller-btn" onclick="switchRole('controller')">
+<i class="fas fa-gamepad sm:mr-1 text-sm sm:text-xs"></i> <span class="hidden sm:inline ml-1">Controlador</span>
+</button>
+</div>
+<div class="flex items-center justify-end gap-1 z-10 w-full sm:w-auto sm:flex-1 min-w-0 relative" id="header-action-buttons">
+<button aria-label="Conectar o desconectar audio remoto" class="touch-target shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-cyan-200 bg-cyan-500/10 border border-cyan-400/25" id="btn-remote-audio" onclick="window.toggleRemoteAudio()" title="Conectar o desconectar el audio del otro teléfono">
+<i class="fas fa-headphones" id="remote-audio-icon"></i><span class="sr-only" id="remote-audio-label">ESCUCHAR</span>
+</button>
+<button aria-label="Reconectar TV" class="touch-target shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-violet-200 bg-violet-500/10 border border-violet-400/25" id="btn-tv-reconnect" onclick="window.requestTVReconnect()" title="Solicitar reconexión de audio del televisor">
+<i class="fas fa-tv"></i>
+</button>
+<button aria-label="Activar micrófono" aria-pressed="false" class="touch-target shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-rose-200 bg-rose-500/10 border border-rose-400/25" id="btn-mic-transmit" onpointerdown="window.handleMicButtonPointerDown(event)" onpointerup="window.handleMicButtonPointerUp()" onpointercancel="window.handleMicButtonPointerUp()" onclick="window.handleMicButtonClick(event)" title="Activar o desactivar transmisión del micrófono">
+<i class="fas fa-microphone-slash" id="mic-transmit-icon"></i><span class="sr-only" id="mic-transmit-label">MIC</span>
+</button>
+<div aria-label="Volumen del micrófono" class="hidden" id="mic-volume-panel">
+  <div class="flex items-center justify-between gap-3 mb-2"><span class="text-xs font-bold tracking-wide text-cyan-100">VOLUMEN DE VOZ</span><span class="text-xs font-bold text-cyan-300 tabular-nums" id="mic-volume-value">100%</span></div>
+  <input aria-label="Volumen de transmisión del micrófono" id="mic-volume-slider" type="range" min="0" max="200" step="1" value="100" oninput="window.setMicTransmitVolume(this.value)" />
+  <div class="text-[10px] text-slate-400 mt-1">Mantén presionado el micrófono para mostrar este control</div>
+</div>
+<button class="touch-target shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors" id="nav-library" onclick="switchView('library')" title="Biblioteca Local"><i class="fas fa-folder-open text-base sm:text-lg"></i></button>
+<button class="touch-target shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors" id="nav-player" onclick="switchView('player')" title="Reproductor Local"><i class="fas fa-play-circle text-base sm:text-lg"></i></button>
+<button class="touch-target shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors" id="nav-settings" onclick="openSettings()" title="Configuraciones"><i class="fas fa-sliders-h text-base sm:text-lg"></i></button>
+<div aria-label="Control de volumen" id="volume-header-wrap">
+<button aria-label="Mostrar volumen" class="volume-float-btn" id="volume-header-btn" onclick="window.toggleHeaderVolume(event)" title="Volumen" type="button">
+<i class="fas fa-volume-up" id="volume-float-icon"></i>
+</button>
+<div class="hidden" id="volume-float-panel" onclick="event.stopPropagation()">
+<input aria-label="Volumen del otro dispositivo" id="volume-float-slider" max="1" min="0" oninput="window.setHeaderRemoteVolume(this.value)" step="0.01" type="range" value="0.8"/>
+<div class="text-[10px] text-center text-cyan-100" id="volume-float-percent">80% · remoto</div>
+</div>
+</div></div>
+</header>
+<main class="flex-1 relative overflow-hidden min-h-0">
+<section class="view-section active flex-col relative h-full min-h-0 overflow-hidden" id="view-library">
+<div class="p-3 flex gap-3 bg-slate-900/60 items-center justify-between border-b border-gray-800 shrink-0">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="text-xs text-gray-400 truncate max-w-xs" id="current-path-display">Ubicación del Catálogo Local</span>
+</div>
+<button class="bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-xs px-4 py-2.5 rounded-full shadow-lg shadow-pink-500/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 shrink-0" id="sd-folder-picker-btn" onclick="solicitarAccAccessCarpeta()" style="background-color: var(--primary-color);">
+<i class="fas fa-folder-open"></i> Elegir Carpeta SD
+                </button>
+</div>
+<div class="hidden z-20 mx-3 mt-2 px-4 py-2.5 rounded-2xl border border-white/10 bg-slate-950/90 backdrop-blur-xl shrink-0" id="folder-tools">
+<div class="flex items-center justify-center">
+<span class="text-sm font-extrabold tracking-[.18em] uppercase text-white truncate text-center px-2" id="opened-folder-name"></span>
+</div>
+</div>
+<div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-2 pb-28" id="file-list">
+<div class="text-center text-gray-500 mt-14 px-4" id="sd-placeholder-box">
+<div class="w-16 h-16 bg-slate-800/40 rounded-full flex items-center justify-center mx-auto mb-4">
+<i class="fas fa-music text-3xl opacity-40" style="color: var(--primary-color);"></i>
+</div>
+<h3 class="text-white font-semibold mb-2">Selecciona tu Carpeta Raíz</h3>
+<p class="text-xs max-w-sm mx-auto text-gray-400 mb-6">Presiona el botón superior para buscar la carpeta de tu tarjeta SD o almacenamiento.</p>
+<button class="bg-slate-800 hover:bg-slate-700 text-white text-xs px-6 py-3.5 rounded-xl font-bold transition-all" onclick="solicitarAccAccessCarpeta()">
+<i class="fas fa-folder-open mr-1"></i> Abrir Selector de Carpeta
+                    </button>
+</div>
+</div>
+<!-- MINI REPRODUCTOR INFERIOR (Con Anterior, Pausa/Play, Siguiente + 2 botones extra: Aleatorio y Repetir) -->
+<div class="w-full shrink-0 glass-panel border-t border-cyan-400/25 px-3 py-2.5 flex flex-col gap-1.5 cursor-pointer z-40 transition-all duration-300 hover:bg-slate-900/95 shadow-2xl hidden" id="mini-player" onclick="switchView('player')" style="padding-bottom: max(10px, env(safe-area-inset-bottom));">
+<div class="flex items-center justify-between gap-2 w-full">
+<div class="flex items-center gap-2 overflow-hidden flex-1 min-w-0">
+<div class="flex-1 min-w-0 overflow-hidden">
+<div class="smooth-marquee-container bg-black/40 border border-white/5 rounded-md px-2 h-6 flex items-center w-full">
+<div class="smooth-marquee-content text-[11px] font-bold rainbow-neon-text whitespace-nowrap" id="mini-title">Esperando pistas...</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-0.5 sm:gap-1 shrink-0" onclick="event.stopPropagation()">
+<button class="w-8 h-8 rounded-full text-gray-400 hover:text-white flex items-center justify-center text-xs transition-colors" id="mini-btn-shuffle" onclick="toggleShuffle(event)" title="Aleatorio">
+<i class="fas fa-random"></i>
+</button>
+<button class="w-8 h-8 rounded-full text-white hover:text-cyan-300 flex items-center justify-center text-sm opacity-90 hover:opacity-100 transition-colors" onclick="prevTrack(event)" title="Anterior">
+<i class="fas fa-step-backward"></i>
+</button>
+<button class="w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-all" onclick="togglePlay(event)" title="Reproducir / Pausar">
+<i class="fas fa-play text-xs" id="mini-play-icon"></i>
+</button>
+<button class="w-8 h-8 rounded-full text-white hover:text-cyan-300 flex items-center justify-center text-sm opacity-90 hover:opacity-100 transition-colors" onclick="nextTrack(event)" title="Siguiente">
+<i class="fas fa-step-forward"></i>
+</button>
+<button class="w-8 h-8 rounded-full text-gray-400 hover:text-white flex items-center justify-center text-xs relative transition-colors" id="mini-btn-repeat" onclick="toggleRepeat(event)" title="Repetir">
+<i class="fas fa-redo"></i>
+</button>
+</div>
+</div>
+<div class="hidden flex items-center gap-2 bg-slate-950/80 px-3 py-1.5 rounded-lg border border-white/5 mx-1" id="mini-volume-panel" onclick="event.stopPropagation()">
+<i class="fas fa-volume-mute text-xs text-gray-400 cursor-pointer" onclick="muteVolume()"></i>
+<input class="flex-1" id="mini-volume-slider" max="1" min="0" onchange="window.isDraggingVolume = false; setVolume(this.value)" oninput="window.isDraggingVolume = true; window.updateLocalVolumeUI(this.value)" step="0.01" type="range" value="0.8"/>
+</div>
+</div>
+</section>
+<!-- REPRODUCTOR EN PANTALLA COMPLETA -->
+<section class="view-section flex-col relative h-full min-h-0 justify-between overflow-hidden" id="view-player">
+<div aria-hidden="true" class="hidden" id="player-top-bar"></div>
+<div class="relative w-full flex-1 flex flex-col justify-center items-center overflow-hidden min-h-0 bg-black" id="swipe-area-player">
+<div aria-label="Portada de música" class="audio-cover-placeholder" id="audio-cover-placeholder"><div class="audio-cover-disc"><i class="fas fa-music"></i></div></div>
+<div class="absolute inset-0 w-full h-full z-10 flex items-center justify-center bg-black hidden group" id="media-visual-container">
+<img alt="Image" class="w-full h-full object-contain hidden shadow-2xl" id="main-image-viewer"/>
+<video class="w-full h-full object-contain hidden" id="main-video-viewer" playsinline=""></video>
+<div class="absolute top-4 right-4 flex gap-3 z-50" id="media-overlay-controls">
+<button class="w-10 h-10 bg-black/60 backdrop-blur-md rounded-full text-white border border-white/20 flex items-center justify-center hover:bg-pink-500/80 transition-colors shadow-lg active:scale-95" id="btn-media-lock" onclick="toggleMediaLock(event)">
+<i class="fas fa-unlock"></i>
+</button>
+<button class="w-10 h-10 bg-black/60 backdrop-blur-md rounded-full text-white border border-white/20 flex items-center justify-center hover:bg-pink-500/80 transition-colors shadow-lg active:scale-95" id="btn-media-fullscreen" onclick="toggleMediaFullscreen(event)">
+<i class="fas fa-expand"></i>
+</button>
+</div>
+</div>
+<div class="hidden absolute top-4 right-4 z-30 bg-slate-900/95 border border-white/10 py-4 px-2 rounded-xl flex flex-col items-center gap-4 shadow-2xl w-12 h-44 animate-slideUp" id="full-volume-panel">
+<div style="height: 100px; width: 20px; display: flex; align-items: center; justify-content: center;">
+<input id="full-volume-slider" max="1" min="0" onchange="window.isDraggingVolume = false; setVolume(this.value)" oninput="window.isDraggingVolume = true; window.updateLocalVolumeUI(this.value)" step="0.01" style="width: 100px; transform: rotate(-90deg); transform-origin: center;" type="range" value="0.8"/>
+</div>
+<i class="fas fa-volume-mute text-xs text-gray-400 cursor-pointer hover:text-white transition-colors" onclick="muteVolume()"></i>
+</div>
+</div>
+<div class="relative z-20 w-full bg-slate-950/95 backdrop-blur-xl px-5 pt-5 flex flex-col gap-3 shrink-0 shadow-2xl" id="player-bottom-bar" style="padding-bottom: max(22px, env(safe-area-inset-bottom));">
+<div class="relative w-full max-w-md mx-auto mb-1 pointer-events-none">
+<div class="smooth-marquee-container w-full overflow-hidden px-2">
+<h2 class="text-lg md:text-xl font-bold whitespace-nowrap" id="full-title">Ninguna pista seleccionada</h2>
+</div>
+</div>
+<div class="w-full max-w-2xl mx-auto">
+<div class="flex justify-between text-[11px] font-bold text-gray-400 mb-1.5 px-1">
+<span id="time-current">0:00</span>
+<span id="time-total">0:00</span>
+</div>
+<input id="progress-bar" max="100" min="0" onchange="window.isDraggingProgress = false; seekTrack(this.value)" oninput="window.isDraggingProgress = true; document.getElementById('progress-bar').value = this.value;" type="range" value="0"/>
+</div>
+<div class="hidden" id="local-volume-popover" onclick="event.stopPropagation()" aria-label="Volumen local">
+<div class="local-volume-range-wrap">
+<input aria-label="Volumen local" id="local-volume-slider" max="1" min="0" oninput="window.setLocalOnlyVolume(this.value)" step="0.01" type="range" value="1"/>
+</div>
+<span id="local-volume-percent">100%</span>
+</div>
+<div class="w-full max-w-2xl mx-auto flex items-center justify-between px-4 mt-1">
+<button class="touch-target text-gray-400 hover:text-white text-lg transition-colors" id="btn-shuffle" onclick="toggleShuffle(event)" title="Modo Aleatorio">
+<i class="fas fa-random"></i>
+</button>
+<div class="flex items-center gap-6">
+<button class="touch-target text-white hover:text-gray-300 text-2xl transition-all active:scale-95" onclick="prevTrack(event)">
+<i class="fas fa-step-backward"></i>
+</button>
+<button class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all" onclick="togglePlay(event)" style="box-shadow: 0 0 25px var(--primary-color);">
+<i class="fas fa-play text-slate-950 text-2xl ml-1" id="full-play-icon"></i>
+</button>
+<button class="touch-target text-white hover:text-gray-300 text-2xl transition-all active:scale-95" onclick="nextTrack(event)" title="Siguiente">
+<i class="fas fa-step-forward"></i>
+</button>
+<button aria-label="Mostrar volumen local" class="touch-target relative text-gray-300 hover:text-cyan-200 text-lg transition-colors" id="local-mute-btn" onclick="window.toggleLocalVolumePanel(event)" title="Volumen del reproductor de este teléfono" type="button"><i class="fas fa-volume-up" id="local-mute-icon"></i></button>
+</div>
+<button class="touch-target text-gray-400 hover:text-white text-lg transition-colors relative" id="btn-repeat" onclick="toggleRepeat(event)" title="Repetir">
+<i class="fas fa-redo"></i>
+</button>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed inset-0 bg-slate-950/95 z-50 flex flex-col items-center justify-center hidden backdrop-blur-sm" id="loading-overlay">
+<div class="loader mb-5 border-[var(--primary-color)]" id="loading-spinner"></div>
+<i class="fas fa-exclamation-triangle text-5xl text-rose-500 mb-5 hidden offline-pulse" id="loading-error-icon"></i>
+<p class="text-xl font-black tracking-wider text-white text-center px-4" id="loading-msg">Cargando pistas de audio</p>
+<p class="text-xs text-gray-400 mt-3 max-w-xs text-center px-4" id="loading-submsg">Escaneando carpetas recursivamente...</p>
+<div id="loading-progress-wrap">
+<div id="loading-progress-track"><div id="loading-progress-bar"></div></div>
+<div id="loading-progress-meta">
+<span id="loading-track-count">0 pistas encontradas</span>
+<span id="loading-percent">0%</span>
+</div>
+</div>
+<div class="hidden mt-7 flex flex-wrap items-center justify-center gap-3" id="loading-error-actions">
+<button class="px-7 py-3 rounded-xl font-bold text-sm transition-all active:scale-95 bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20" id="loading-close-btn" onclick="window.reintentarConexion()">Reintentar</button>
+<button class="px-7 py-3 rounded-xl font-bold text-sm transition-all active:scale-95 bg-white/10 text-white border border-white/15" id="loading-cancel-btn" onclick="window.cancelarAvisoConexion()">Cancelar</button>
+</div>
+</div>
+<div class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden opacity-0 transition-all duration-300 backdrop-blur-sm" id="settings-modal">
+<div class="bg-slate-900/95 border border-white/10 p-6 rounded-3xl w-11/12 max-w-md max-h-[85vh] overflow-y-auto shadow-2xl">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-lg font-bold flex items-center gap-2"><i class="fas fa-sliders-h" style="color: var(--primary-color);"></i> Personalización Pro</h2>
+<button class="text-gray-400 hover:text-white p-1 flex items-center justify-center rounded-full hover:bg-white/5 transition-all w-7 h-7" onclick="history.back()"><i class="fas fa-times text-lg"></i></button>
+</div>
+<div class="space-y-5">
+<div class="rounded-2xl border border-cyan-400/20 bg-slate-950/55 p-4 space-y-3">
+<div>
+<h4 class="text-xs font-black text-cyan-200 uppercase tracking-wider"><i class="fas fa-moon mr-2"></i>Modo solo música</h4>
+<p class="text-[10px] text-gray-400 mt-1">Oculta la interfaz y deja la pantalla casi negra mientras continúa el audio. Solo se sale con Atrás.</p>
+</div>
+<button class="w-full rounded-xl px-4 py-3 text-sm font-black text-white bg-gradient-to-r from-slate-800 to-black border border-cyan-400/30" onclick="window.toggleMusicOnlyMode()" type="button">
+<i class="fas fa-power-off mr-2 text-cyan-300"></i>Activar solo música
+                    </button>
+<div class="border-t border-white/10 pt-3 space-y-2">
+<div>
+<h4 class="text-xs font-black text-violet-200 uppercase tracking-wider"><i class="fas fa-tv mr-2"></i>Modo TV</h4>
+<p class="text-[10px] text-gray-400 mt-1">Adapta la interfaz a pantallas grandes y controles remotos.</p>
+</div>
+<button class="w-full rounded-xl px-4 py-3 text-sm font-black text-white bg-gradient-to-r from-indigo-700 to-violet-700 border border-violet-300/25" id="setting-tv-mode-btn" onclick="window.toggleTVMode()" type="button">
+<i class="fas fa-tv mr-2"></i>Activar modo TV
+                        </button>
+<label class="flex items-center justify-between gap-3 text-xs text-gray-300 pt-1">
+<span>Tecla 1 del control: alternar solo música</span>
+<input checked="" class="w-5 h-5 accent-violet-500" id="setting-tv-key-one" onchange="window.setTVKeyOne(this.checked)" type="checkbox"/>
+</label>
+</div>
+</div>
+<div class="flex items-center justify-between bg-slate-950/50 p-3 rounded-xl border border-white/5">
+
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="setting-immersive" onchange="toggleImmersiveSetting(this.checked)" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pink-500"></div>
+</label>
+</div>
+<div>
+<label class="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wider">Nombre del Reproductor</label>
+<input class="w-full bg-slate-950/80 text-white px-3 py-2.5 rounded-xl border border-white/10 focus:border-pink-500 focus:outline-none text-sm transition-all" id="setting-name" onchange="updateAppName(this.value)" type="text" value="Music Franklin Pro"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wider">Paleta de Color Neón</label>
+<input class="w-full h-11 rounded-xl cursor-pointer border border-white/10 bg-transparent p-1" id="setting-color" onchange="updateThemeColor(this.value)" type="color" value="#22d3ee"/>
+</div>
+
+
+
+<div class="bg-slate-950/45 border border-white/10 rounded-2xl p-3 space-y-3">
+<label class="block text-xs font-bold text-gray-300 uppercase tracking-wider">Vista de canciones</label>
+<div class="grid grid-cols-2 gap-2">
+<label class="text-[11px] text-gray-400">Presentación
+                            <select class="w-full mt-1 bg-slate-900 text-white p-2.5 rounded-xl border border-white/10 text-xs" id="setting-track-view" onchange="setLibraryTrackView(this.value)">
+<option value="list">Lista</option><option value="grid">Cuadrícula</option><option value="compact">Compacta</option>
+</select>
+</label>
+<label class="text-[11px] text-gray-400">Orden predeterminado
+                            <select class="w-full mt-1 bg-slate-900 text-white p-2.5 rounded-xl border border-white/10 text-xs" id="setting-track-sort" onchange="setLibraryTrackSort(this.value)">
+<option value="name">Nombre</option><option value="date">Fecha de modificación (recientes primero)</option><option value="size">Tamaño</option><option value="duration">Duración</option><option value="type">Tipo</option>
+</select>
+</label>
+</div>
+</div>
+
+
+
+<div class="border-t border-white/10 pt-4 mt-4">
+<label class="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wider">Temporizador de Sonido (Apagado)</label>
+<div class="flex gap-2 items-center">
+<input class="w-full bg-slate-950/80 text-white px-2 py-2 rounded-xl border border-white/10 text-center text-xs" id="timer-hours" max="23" min="0" placeholder="00" type="number"/>
+<span class="text-gray-500 text-xs">:</span>
+<input class="w-full bg-slate-950/80 text-white px-2 py-2 rounded-xl border border-white/10 text-center text-xs" id="timer-minutes" max="59" min="0" placeholder="00" type="number"/>
+<span class="text-gray-500 text-xs">:</span>
+<input class="w-full bg-slate-950/80 text-white px-2 py-2 rounded-xl border border-white/10 text-center text-xs" id="timer-seconds" max="59" min="0" placeholder="00" type="number"/>
+</div>
+<div class="flex gap-2 mt-3">
+<button class="flex-1 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition-all shadow-md" id="btn-timer-start" onclick="startSleepTimer()">Iniciar Apagado</button>
+<button class="py-2 px-3 bg-rose-950/40 hover:bg-rose-900/60 text-rose-400 text-xs font-bold rounded-xl transition-all hidden" id="btn-timer-cancel" onclick="cancelSleepTimer()">Cancelar</button>
+</div>
+</div>
+<div class="border-t border-white/10 pt-4 mt-4">
+<label class="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wider">Encendido Automático (Play)</label>
+<div class="flex gap-2 items-center">
+<input class="w-full bg-slate-950/80 text-white px-2 py-2 rounded-xl border border-white/10 text-center text-xs" id="start-timer-hours" max="23" min="0" placeholder="00" type="number"/>
+<span class="text-gray-500 text-xs">:</span>
+<input class="w-full bg-slate-950/80 text-white px-2 py-2 rounded-xl border border-white/10 text-center text-xs" id="start-timer-minutes" max="59" min="0" placeholder="00" type="number"/>
+<span class="text-gray-500 text-xs">:</span>
+<input class="w-full bg-slate-950/80 text-white px-2 py-2 rounded-xl border border-white/10 text-center text-xs" id="start-timer-seconds" max="59" min="0" placeholder="00" type="number"/>
+</div>
+<div class="flex gap-2 mt-3">
+<button class="flex-1 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition-all shadow-md" id="btn-start-timer-start" onclick="startAutoPlayTimer()">Programar Encendido</button>
+<button class="py-2 px-3 bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-400 text-xs font-bold rounded-xl transition-all hidden" id="btn-start-timer-cancel" onclick="cancelAutoPlayTimer()">Cancelar</button>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 rounded-xl text-white font-bold text-sm transition-all shadow-lg active:scale-95" onclick="history.back()" style="background-color: var(--primary-color);">Cerrar y Guardar</button>
+</div>
+</div>
+<script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
+        import { getDatabase, ref, set, onValue, update, remove, push, onChildAdded, off } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCROZ20n9v4WesAHLg-Ngk-wAsWg3IquaE",
+            authDomain: "reproductor-de-musica-d9baf.firebaseapp.com",
+            databaseURL: "https://reproductor-de-musica-d9baf-default-rtdb.firebaseio.com",
+            projectId: "reproductor-de-musica-d9baf",
+            storageBucket: "reproductor-de-musica-d9baf.firebasestorage.app",
+            messagingSenderId: "154788397343",
+            appId: "1:154788397343:web:f5164dfeac0d2bdae9302a",
+            measurementId: "G-32JP5MDW64"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            try { getAnalytics(app); } catch(_) {}
+            const db = getDatabase(app);
+
+            window.sendFirebaseCommand = function(type, value, engine = 'local') { const payload={type:type,value:value,engine:engine,timestamp:Date.now()}; if(window.FranklinLAN && window.FranklinLAN.connected) window.FranklinLAN.send('command',payload); else set(ref(db, 'reproductor_control/command'), payload); };
+            // Canal dedicado para el volumen de transmisión: evita colisiones con otros comandos.
+            window.sendFirebaseStreamVolume = function(value) {
+                const volume = Math.max(0, Math.min(1, Number(value) || 0));
+                // Ambos lados pueden solicitar el volumen de transmisión.
+                // El rol se incluye solo para diagnóstico/sincronización de la interfaz.
+                if(window.FranklinLAN && window.FranklinLAN.connected) window.FranklinLAN.send('streamVolume',{value:volume,sender:window.currentRole==='controlled'?'player':'controller',timestamp:Date.now()});
+                else set(ref(db, 'reproductor_control/streamVolume'), {
+                    value: volume,
+                    sender: window.currentRole === 'controlled' ? 'player' : 'controller',
+                    timestamp: Date.now()
+                });
+            };
+            onValue(ref(db, 'reproductor_control/streamVolume'), snap => {
+                const data = snap.val();
+                if (!data || !Number.isFinite(Number(data.value))) return;
+                const volume = Math.max(0, Math.min(1, Number(data.value)));
+
+                // Todos actualizan el indicador para que Player, teléfono controlador
+                // y TV muestren el mismo nivel de transmisión.
+                if (window.updateHeaderRemoteVolumeUI) {
+                    window.updateHeaderRemoteVolumeUI(volume);
+                }
+
+                // ÚNICAMENTE el teléfono que origina la transmisión aplica la ganancia
+                // a remoteStreamGain (rama WebRTC), nunca a localOutputGain/mainAudio.
+                // Los controladores no procesan sus propias escrituras ni alteran su
+                // salida local: reciben el audio ya ajustado desde el teléfono Reproductor.
+                if (window.currentRole === 'controlled' &&
+                    window.executeLocalSetStreamVolume) {
+                    window.executeLocalSetStreamVolume(volume);
+                }
+            });
+            window.updateFirebaseStatus = function(statusObj) { if(window.FranklinLAN && window.FranklinLAN.connected) window.FranklinLAN.send('status',statusObj); else set(ref(db, 'reproductor_control/status'), statusObj); };
+            window.sendFirebaseSettings = function(settingsObj) { update(ref(db, 'reproductor_control/settings'), { ...settingsObj, sender: window.currentRole, timestamp: Date.now() }); };
+
+            // Audio bidireccional entre teléfonos + envío del audio del teléfono a TV.
+            const phoneAudioRef = ref(db, 'reproductor_control/phone_audio');
+            const tvAudioRef = ref(db, 'reproductor_control/audio');
+            const rtcConfig = { iceServers: [
+                { urls: 'stun:stun.l.google.com:19302' },
+                { urls: 'stun:stun1.l.google.com:19302' }
+            ] };
+            let receiverPeer = null, senderPeer = null, tvSenderPeer = null, localTvPeer = null;
+            let localTvIceQueue = [];
+            let answerListener = null, phoneIceListener = null, controllerIceListener = null;
+            let micStream = null, micProcessedStream = null, micEnabled = false;
+            let micTransceiver = null, micTransceiverPeer = null;
+            const micTransceiverByPeer = new WeakMap();
+            const relayedMicTrackByPeer = new WeakMap();
+            let micProcessingContext = null, micGainNode = null, micHighPass = null, micLowPass = null;
+            let micLongPressTimer = null, micLongPressTriggered = false, micTransmitGain = 1;
+            const remoteAudioEl = document.getElementById('remote-audio-output');
+            const remoteMicEl = document.getElementById('remote-mic-output');
+            // Este control solo afecta las pistas entrantes de otros dispositivos.
+            window.__franklinSetRemoteOutputVolume = value => {
+                const volume = Math.max(0, Math.min(1, Number(value) || 0));
+                if (remoteAudioEl) remoteAudioEl.volume = volume;
+                if (remoteMicEl) remoteMicEl.volume = volume;
+            };
+            window.__franklinSetRemoteOutputVolume(0.8);
+            let wakeLockSentinel = null;
+            const reconnectTimers = { phone: null, tv: null, receiver: null };
+
+            async function refreshAudioWakeLock() {
+                const shouldHold = window.currentRole === 'controlled' && !!(senderPeer || tvSenderPeer);
+                if (!shouldHold || document.visibilityState !== 'visible') {
+                    if (wakeLockSentinel) {
+                        try { await wakeLockSentinel.release(); } catch (e) {}
+                        wakeLockSentinel = null;
+                    }
+                    return;
+                }
+                if (!('wakeLock' in navigator) || wakeLockSentinel) return;
+                try {
+                    wakeLockSentinel = await navigator.wakeLock.request('screen');
+                    wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+                } catch (e) {
+                    console.info('Wake Lock no disponible en este dispositivo:', e);
+                }
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') refreshAudioWakeLock();
+                else if (wakeLockSentinel) {
+                    wakeLockSentinel.release().catch(() => {});
+                    wakeLockSentinel = null;
+                }
+            });
+
+            function monitorOutgoingPeer(peer, kind) {
+                const check = () => {
+                    if (!peer || (kind === 'phone' ? senderPeer !== peer : tvSenderPeer !== peer)) return;
+                    const connection = peer.connectionState;
+                    const ice = peer.iceConnectionState;
+                    if (connection === 'connected' || ice === 'connected' || ice === 'completed') {
+                        refreshAudioWakeLock();
+                        return;
+                    }
+                    if (!['failed', 'disconnected'].includes(connection) &&
+                        !['failed', 'disconnected'].includes(ice)) return;
+                    refreshAudioWakeLock();
+                    if (reconnectTimers[kind]) clearTimeout(reconnectTimers[kind]);
+                    reconnectTimers[kind] = setTimeout(() => {
+                        if (kind === 'phone' && senderPeer === peer) {
+                            set(ref(db, 'reproductor_control/phone_audio/reconnectRequest'), {
+                                timestamp: Date.now(), requestedBy: 'player'
+                            }).catch(() => {});
+                        } else if (kind === 'tv' && tvSenderPeer === peer) {
+                            set(ref(db, 'reproductor_control/audio/reconnectRequest'), {
+                                timestamp: Date.now(), requestedBy: 'player'
+                            }).catch(() => {});
+                        }
+                    }, 2200);
+                };
+                peer.onconnectionstatechange = check;
+                peer.oniceconnectionstatechange = check;
+                refreshAudioWakeLock();
+            }
+
+            function scheduleReceiverIceRestart(peer) {
+                if (reconnectTimers.receiver) clearTimeout(reconnectTimers.receiver);
+                reconnectTimers.receiver = setTimeout(async () => {
+                    if (receiverPeer !== peer || peer.signalingState === 'closed') return;
+                    if (peer.connectionState === 'connected' || peer.iceConnectionState === 'connected') return;
+                    try {
+                        const offer = await peer.createOffer({ iceRestart: true });
+                        await peer.setLocalDescription(offer);
+                        await update(phoneAudioRef, {
+                            offer: { type: offer.type, sdp: offer.sdp },
+                            answer: null,
+                            controllerIce: {},
+                            phoneIce: {},
+                            createdAt: Date.now()
+                        });
+                    } catch (e) {
+                        console.warn('No se pudo reiniciar ICE del audio remoto:', e);
+                    }
+                }, 2300);
+            }
+
+            async function resumeRemoteAudioOutputs() {
+                for (const el of [remoteAudioEl, remoteMicEl]) {
+                    if (el && el.srcObject && el.paused) {
+                        try { await el.play(); } catch (e) {
+                            console.info('El navegador necesita una interacción para reanudar el audio remoto:', e);
+                        }
+                    }
+                }
+            }
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') resumeRemoteAudioOutputs();
+            });
+            window.addEventListener('pageshow', resumeRemoteAudioOutputs);
+            window.addEventListener('focus', resumeRemoteAudioOutputs);
+
+            function updateRemoteAudioButton(active, connecting=false) {
+                const b=document.getElementById('btn-remote-audio'), i=document.getElementById('remote-audio-icon'), t=document.getElementById('remote-audio-label');
+                if(!b) return;
+                const allowed = window.currentRole === 'controller';
+                b.disabled = !allowed;
+                b.style.opacity = allowed ? '1' : '.38';
+                b.title = allowed ? (active ? 'Desconectar audio remoto' : connecting ? 'Conectando audio remoto' : 'Conectar audio remoto') : 'Disponible en modo Controlador';
+                if(i) i.className = 'fas ' + (active ? 'fa-volume-up' : connecting ? 'fa-spinner fa-spin' : 'fa-headphones') + ' mr-1';
+                if(t) t.textContent = active ? 'Audio conectado' : connecting ? 'Conectando audio' : 'Conectar audio';
+                b.classList.toggle('text-emerald-200', !!active);
+                b.classList.toggle('border-emerald-400/40', !!active);
+            }
+            window.updateRemoteAudioButtonState = () => updateRemoteAudioButton(false);
+            function updateMicButton() {
+                const b=document.getElementById('btn-mic-transmit');
+                if(!b) return;
+                b.classList.toggle('text-rose-200', micEnabled);
+                b.classList.toggle('border-rose-400/60', micEnabled);
+                b.classList.toggle('bg-rose-500/25', micEnabled);
+                b.setAttribute('aria-pressed', micEnabled ? 'true' : 'false');
+                const t=document.getElementById('mic-transmit-label');
+                if(t) t.textContent=micEnabled?'MIC ON':'MIC';
+                const i=document.getElementById('mic-transmit-icon');
+                if(i) i.className='fas '+(micEnabled?'fa-microphone':'fa-microphone-slash')+' mr-1';
+                if(b) b.title=micEnabled?'Micrófono activo. Mantén presionado para ajustar el volumen':'Activar o desactivar micrófono';
+            }
+            async function closePeer(peer) { if(peer){try{peer.onicecandidate=null;peer.ontrack=null;peer.close();}catch(_){}} }
+            async function closeSenderPeer() {
+                if (reconnectTimers.phone) clearTimeout(reconnectTimers.phone);
+                await closePeer(senderPeer);
+                senderPeer = null;
+                refreshAudioWakeLock();
+            }
+            // El segundo transceptor de audio es exclusivamente para voz. Se negocia
+            // bidireccionalmente para que reproductor, controlador y TV puedan hablar.
+            async function attachMicToPeer(peer) {
+                if (!peer || peer.signalingState === 'closed') return false;
+                const audioTransceivers = peer.getTransceivers().filter(t => t.receiver && t.receiver.track && t.receiver.track.kind === 'audio');
+                const voice = audioTransceivers[1];
+                if (!voice) {
+                    console.warn('El dispositivo remoto no negoció el canal de voz bidireccional. Actualiza ambos reproductores.');
+                    return false;
+                }
+                try {
+                    voice.direction = 'sendrecv';
+                    micTransceiverByPeer.set(peer, voice);
+                    if (peer === receiverPeer) { micTransceiver = voice; micTransceiverPeer = peer; }
+                    const track = micEnabled && micProcessedStream ? micProcessedStream.getAudioTracks()[0] : null;
+                    await voice.sender.replaceTrack(track || null);
+                    return true;
+                } catch (e) {
+                    console.warn('No se pudo preparar el canal de voz:', e);
+                    return false;
+                }
+            }
+            function playIncomingMic(event) {
+                if(!remoteMicEl) return;
+                remoteMicEl.srcObject=event.streams[0] || new MediaStream([event.track]);
+                remoteMicEl.autoplay = true;
+                remoteMicEl.playsInline = true;
+                remoteMicEl.play().catch(()=>{});
+            }
+            // El teléfono en modo Reproductor actúa como puente: reenvía la voz
+            // recibida desde un controlador a los demás destinos conectados.
+            async function handleIncomingMic(sourcePeer, event) {
+                playIncomingMic(event);
+                if (window.currentRole !== 'controlled' || micEnabled || !event || !event.track) return;
+                const targets = [senderPeer, tvSenderPeer].filter(peer => peer && peer !== sourcePeer && peer.signalingState !== 'closed');
+                for (const target of targets) {
+                    const voice = target.getTransceivers().filter(t => t.receiver && t.receiver.track && t.receiver.track.kind === 'audio')[1];
+                    if (!voice) continue;
+                    try {
+                        await voice.sender.replaceTrack(event.track);
+                        relayedMicTrackByPeer.set(target, event.track);
+                    } catch (e) { console.warn('No se pudo reenviar la voz al otro dispositivo:', e); }
+                }
+                event.track.addEventListener('ended', async () => {
+                    for (const target of targets) {
+                        if (relayedMicTrackByPeer.get(target) !== event.track) continue;
+                        try { await (micTransceiverByPeer.get(target) || target.getTransceivers().filter(t => t.receiver && t.receiver.track && t.receiver.track.kind === 'audio')[1]).sender.replaceTrack(null); } catch (_) {}
+                        relayedMicTrackByPeer.delete(target);
+                    }
+                }, { once: true });
+            }
+            function getMicPeers() {
+                return [receiverPeer, senderPeer, tvSenderPeer, localTvPeer].filter((peer, index, all) =>
+                    peer && all.indexOf(peer) === index && peer.signalingState !== 'closed');
+            }
+            async function createCleanMicStream(rawStream) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) { micProcessedStream = rawStream; return; }
+                try {
+                    micProcessingContext = new AudioContextClass();
+                    await micProcessingContext.resume();
+                    const source = micProcessingContext.createMediaStreamSource(rawStream);
+                    micHighPass = micProcessingContext.createBiquadFilter();
+                    micHighPass.type = 'highpass'; micHighPass.frequency.value = 95; micHighPass.Q.value = 0.7;
+                    micLowPass = micProcessingContext.createBiquadFilter();
+                    micLowPass.type = 'lowpass'; micLowPass.frequency.value = 8800; micLowPass.Q.value = 0.7;
+                    const compressor = micProcessingContext.createDynamicsCompressor();
+                    compressor.threshold.value = -25; compressor.knee.value = 18;
+                    compressor.ratio.value = 3.2; compressor.attack.value = 0.004; compressor.release.value = 0.22;
+                    micGainNode = micProcessingContext.createGain();
+                    micGainNode.gain.value = micTransmitGain;
+                    const destination = micProcessingContext.createMediaStreamDestination();
+                    source.connect(micHighPass).connect(micLowPass).connect(compressor).connect(micGainNode).connect(destination);
+                    micProcessedStream = destination.stream;
+                } catch (e) {
+                    console.warn('Procesamiento de voz no disponible; se utilizará el micrófono directo:', e);
+                    if (micProcessingContext) { try { await micProcessingContext.close(); } catch (_) {} }
+                    micProcessingContext = null; micGainNode = micHighPass = micLowPass = null;
+                    micProcessedStream = rawStream;
+                }
+            }
+            window.setMicTransmitVolume = function(value) {
+                micTransmitGain = Math.max(0, Math.min(2, Number(value) / 100));
+                if (micGainNode && micProcessingContext) {
+                    try { micGainNode.gain.setTargetAtTime(micTransmitGain, micProcessingContext.currentTime, 0.035); }
+                    catch (_) { micGainNode.gain.value = micTransmitGain; }
+                }
+                const out = document.getElementById('mic-volume-value');
+                if (out) out.textContent = Math.round(micTransmitGain * 100) + '%';
+            };
+            window.handleMicButtonPointerDown = function(event) {
+                if (event && event.pointerType === 'mouse' && event.button !== 0) return;
+                clearTimeout(micLongPressTimer);
+                micLongPressTriggered = false;
+                if (!micEnabled) return;
+                micLongPressTimer = setTimeout(() => {
+                    micLongPressTriggered = true;
+                    const panel = document.getElementById('mic-volume-panel');
+                    if (panel) panel.classList.remove('hidden');
+                }, 480);
+            };
+            window.handleMicButtonPointerUp = function() { clearTimeout(micLongPressTimer); micLongPressTimer = null; };
+            window.handleMicButtonClick = function(event) {
+                if (micLongPressTriggered) { micLongPressTriggered = false; if (event) event.preventDefault(); return; }
+                window.toggleMicTransmit();
+            };
+            async function stopMicTransmit() {
+                micEnabled = false;
+                const peers = getMicPeers();
+                for (const peer of peers) {
+                    const voice = micTransceiverByPeer.get(peer) || peer.getTransceivers().filter(t => t.receiver && t.receiver.track && t.receiver.track.kind === 'audio')[1];
+                    if (voice) { try { await voice.sender.replaceTrack(null); } catch (e) { console.warn('No se pudo silenciar la voz:', e); } }
+                }
+                if (micStream) micStream.getTracks().forEach(track => { try { track.stop(); } catch (_) {} });
+                if (micProcessedStream && micProcessedStream !== micStream) micProcessedStream.getTracks().forEach(track => { try { track.stop(); } catch (_) {} });
+                micStream = null; micProcessedStream = null;
+                if (micProcessingContext) { try { await micProcessingContext.close(); } catch (_) {} }
+                micProcessingContext = null; micGainNode = micHighPass = micLowPass = null;
+                const panel = document.getElementById('mic-volume-panel'); if (panel) panel.classList.add('hidden');
+                updateMicButton();
+            }
+            window.toggleMicTransmit = async function() {
+                if (micEnabled) { await stopMicTransmit(); return; }
+                const peers = getMicPeers();
+                const voicePeers = peers.filter(peer => peer.getTransceivers().filter(t => t.receiver && t.receiver.track && t.receiver.track.kind === 'audio').length >= 2);
+                if (!voicePeers.length) {
+                    alert('Primero conecta al menos un dispositivo. El micrófono estará disponible tanto en modo Reproductor como Controlador.');
+                    return;
+                }
+                const mediaDevices = navigator.mediaDevices;
+                let getMic = mediaDevices && mediaDevices.getUserMedia ? constraints => mediaDevices.getUserMedia(constraints) : null;
+                if (!getMic) {
+                    const legacyGetUserMedia = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
+                    if (legacyGetUserMedia) getMic = constraints => new Promise((resolve, reject) => legacyGetUserMedia.call(navigator, constraints, resolve, reject));
+                }
+                if (!getMic) {
+                    alert(window.isSecureContext ? 'Este navegador no ofrece acceso al micrófono. Usa Chrome actualizado y permite el permiso.' : 'El micrófono requiere HTTPS. Abre el reproductor desde GitHub Pages y concede el permiso en Chrome y Android.');
+                    return;
+                }
+                try {
+                    micStream = await getMic({
+                        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false, channelCount: 1 },
+                        video: false
+                    });
+                    const rawTrack = micStream.getAudioTracks()[0];
+                    if (!rawTrack) throw new Error('NO_AUDIO_TRACK');
+                    try { await rawTrack.applyConstraints({ echoCancellation: true, noiseSuppression: true, autoGainControl: false, channelCount: 1 }); } catch (_) {}
+                    await createCleanMicStream(micStream);
+                    micEnabled = true;
+                    let sent = 0;
+                    for (const peer of voicePeers) if (await attachMicToPeer(peer)) sent++;
+                    if (!sent) throw new Error('VOICE_CHANNEL_NOT_READY');
+                    updateMicButton();
+                } catch (e) {
+                    console.warn('Activación del micrófono:', e);
+                    await stopMicTransmit();
+                    let message = 'No se pudo activar el micrófono.';
+                    if (e && ['NotAllowedError','PermissionDeniedError','SecurityError'].includes(e.name)) message = 'Chrome o Android denegó el micrófono. Permite el acceso al micrófono para este sitio HTTPS.';
+                    else if (e && e.name === 'NotFoundError') message = 'No se encontró un micrófono disponible en este dispositivo.';
+                    else if (e && e.name === 'NotReadableError') message = 'El micrófono está ocupado por otra aplicación.';
+                    else if (e && e.message === 'NO_AUDIO_TRACK') message = 'El navegador no entregó una pista de audio del micrófono.';
+                    else if (e && e.message === 'VOICE_CHANNEL_NOT_READY') message = 'El canal de voz aún no está negociado. Actualiza los dos dispositivos y vuelve a conectar el audio.';
+                    alert(message);
+                }
+            };
+            window.requestTVReconnect = async function() {
+                try {
+                    await set(ref(db,'reproductor_control/audio/reconnectRequest'),{timestamp:Date.now(),requestedBy:'phone'});
+                    const b=document.getElementById('btn-tv-reconnect');
+                    if(b){const old=b.innerHTML;b.innerHTML='<i class="fas fa-sync fa-spin mr-1"></i><span>AVISADO</span>';setTimeout(()=>b.innerHTML=old,2200);}
+                } catch(e){alert('No se pudo solicitar la reconexión del TV. Comprueba Internet.');}
+            };
+            window.disconnectRemoteAudio = async function() {
+                if(receiverPeer){await closePeer(receiverPeer);receiverPeer=null;} refreshAudioWakeLock();
+                if(remoteAudioEl){remoteAudioEl.pause();remoteAudioEl.srcObject=null;}
+                if(answerListener) off(ref(db,'reproductor_control/phone_audio/answer'),'value',answerListener);
+                if(phoneIceListener) off(ref(db,'reproductor_control/phone_audio/phoneIce'),'child_added',phoneIceListener);
+                if(controllerIceListener) off(ref(db,'reproductor_control/phone_audio/controllerIce'),'child_added',controllerIceListener);
+                answerListener=phoneIceListener=controllerIceListener=null;
+                try{await remove(phoneAudioRef);}catch(_){}
+                // El peer anterior ya está cerrado; la siguiente conexión reservará un transceptor nuevo.
+                micTransceiver = null;
+                micTransceiverPeer = null;
+                updateRemoteAudioButton(false);
+            };
+            window.toggleRemoteAudio = async function(forceOn) {
+                if(window.currentRole!=='controller') return;
+                if(receiverPeer && forceOn!==true){await window.disconnectRemoteAudio();return;}
+                if(!window.RTCPeerConnection){alert('Este navegador no es compatible con WebRTC.');return;}
+                try{
+                    await window.disconnectRemoteAudio();
+                    updateRemoteAudioButton(false,true);
+                    receiverPeer=new RTCPeerConnection(rtcConfig);
+                    receiverPeer.ontrack=e=>{
+                        const voiceTransceiver = receiverPeer.getTransceivers().filter(t => t.receiver && t.receiver.track && t.receiver.track.kind === 'audio')[1];
+                        if (voiceTransceiver && e.transceiver === voiceTransceiver) { handleIncomingMic(receiverPeer, e); return; }
+                        if(remoteAudioEl){
+                            remoteAudioEl.srcObject=e.streams[0]||new MediaStream([e.track]);
+                            remoteAudioEl.autoplay=true;
+                            remoteAudioEl.playsInline=true;
+                            remoteAudioEl.play().catch(()=>alert('Toca nuevamente ESCUCHAR para permitir el sonido.'));
+                        }
+                    };
+                    receiverPeer.onicecandidate=e=>{if(e.candidate)push(ref(db,'reproductor_control/phone_audio/controllerIce'),e.candidate.toJSON());};
+                    const monitoredReceiver = receiverPeer;
+                    receiverPeer.onconnectionstatechange = () => {
+                        if (receiverPeer !== monitoredReceiver) return;
+                        const st = monitoredReceiver.connectionState;
+                        if (st === 'connected') updateRemoteAudioButton(true);
+                        else if (st === 'failed' || st === 'disconnected') {
+                            updateRemoteAudioButton(false);
+                            scheduleReceiverIceRestart(monitoredReceiver);
+                        }
+                    };
+                    receiverPeer.oniceconnectionstatechange = () => {
+                        if (receiverPeer === monitoredReceiver &&
+                            (monitoredReceiver.iceConnectionState === 'failed' || monitoredReceiver.iceConnectionState === 'disconnected')) {
+                            scheduleReceiverIceRestart(monitoredReceiver);
+                        }
+                    };
+                    answerListener=async snap=>{
+                        const answer=snap.val();
+                        if(!receiverPeer||!answer||receiverPeer.signalingState!=='have-local-offer')return;
+                        try{await receiverPeer.setRemoteDescription(new RTCSessionDescription(answer));}catch(e){console.warn('Respuesta WebRTC:',e);}
+                    };
+                    onValue(ref(db,'reproductor_control/phone_audio/answer'),answerListener);
+                    phoneIceListener=async child=>{
+                        if(!receiverPeer||!receiverPeer.remoteDescription)return;
+                        try{await receiverPeer.addIceCandidate(new RTCIceCandidate(child.val()));}catch(e){}
+                    };
+                    onChildAdded(ref(db,'reproductor_control/phone_audio/phoneIce'),phoneIceListener);
+                    // Canal 1: recibir música. Canal 2: enviar micrófono, reservado desde el inicio.
+                    receiverPeer.addTransceiver('audio', { direction: 'recvonly' });
+                    receiverPeer.addTransceiver('audio', { direction: 'sendrecv' });
+                    await attachMicToPeer(receiverPeer);
+                    const offer=await receiverPeer.createOffer();
+                    await receiverPeer.setLocalDescription(offer);
+                    await set(phoneAudioRef,{offer:{type:offer.type,sdp:offer.sdp},answer:null,controllerIce:{},phoneIce:{},createdAt:Date.now()});
+                    updateRemoteAudioButton(false,true);
+                }catch(err){console.warn('Conexión de audio remoto:',err);await window.disconnectRemoteAudio();alert('No se pudo conectar el audio. En el otro teléfono debe estar abierto el modo Reproductor y debe haber una canción reproduciéndose.');}
+            };
+
+            // El teléfono reproductor responde a las ofertas del TV Box.
+            onValue(ref(db,'reproductor_control/audio/offer'),async snap=>{
+                const raw=snap.val();
+                if(window.currentRole!=='controlled'||!raw)return;
+                const offer=raw.sdp||raw;
+                if(!offer.type||!offer.sdp)return;
+                try{
+                    if(tvSenderPeer) await closePeer(tvSenderPeer);
+                    tvSenderPeer=new RTCPeerConnection(rtcConfig);
+                    monitorOutgoingPeer(tvSenderPeer, 'tv');
+                    const stream=window.__franklinGetAudioStream&&window.__franklinGetAudioStream();
+                    if(!stream) throw new Error('Reproduce una canción en el teléfono antes de conectar el TV.');
+                    stream.getAudioTracks().forEach(track=>tvSenderPeer.addTrack(track,stream));
+                    tvSenderPeer.onicecandidate=e=>{if(e.candidate)push(ref(db,'reproductor_control/audio/phoneIce'),e.candidate.toJSON());};
+                    tvSenderPeer.ontrack=e=>handleIncomingMic(tvSenderPeer,e);
+                    await tvSenderPeer.setRemoteDescription(new RTCSessionDescription(offer));
+                    await attachMicToPeer(tvSenderPeer);
+                    const answer=await tvSenderPeer.createAnswer();
+                    await tvSenderPeer.setLocalDescription(answer);
+                    await set(ref(db,'reproductor_control/audio/answer'),{sdp:{type:answer.type,sdp:answer.sdp},timestamp:Date.now()});
+                    onChildAdded(ref(db,'reproductor_control/audio/tvIce'),async child=>{
+                        if(!tvSenderPeer||!tvSenderPeer.remoteDescription)return;
+                        try{await tvSenderPeer.addIceCandidate(new RTCIceCandidate(child.val()));}catch(e){}
+                    });
+                }catch(e){console.warn('Audio TV:',e);}
+            });
+            onValue(ref(db,'reproductor_control/audio/reconnectRequest'),snap=>{
+                const req=snap.val();
+                if(req&&req.timestamp&&window.currentRole==='controlled'){
+                    // El TV recibe esta señal y vuelve a crear la oferta desde su botón de reconexión.
+                }
+            });
+
+            // Respuesta a la conexión de audio solicitada por otro teléfono.
+            onValue(ref(db,'reproductor_control/phone_audio/offer'),async snap=>{
+                const offer=snap.val();
+                if(window.currentRole!=='controlled'||!offer||!offer.type)return;
+                try{
+                    await closeSenderPeer();
+                    const stream=window.__franklinGetAudioStream&&window.__franklinGetAudioStream();
+                    if(!stream) throw new Error('El motor de audio aún no está listo. Reproduce una canción primero.');
+                    senderPeer=new RTCPeerConnection(rtcConfig);
+                    monitorOutgoingPeer(senderPeer, 'phone');
+                    stream.getAudioTracks().forEach(track=>senderPeer.addTrack(track,stream));
+                    senderPeer.ontrack=e=>handleIncomingMic(senderPeer,e);
+                    senderPeer.onicecandidate=e=>{if(e.candidate)push(ref(db,'reproductor_control/phone_audio/phoneIce'),e.candidate.toJSON());};
+                    await senderPeer.setRemoteDescription(new RTCSessionDescription(offer));
+                    await attachMicToPeer(senderPeer);
+                    const answer=await senderPeer.createAnswer();
+                    await senderPeer.setLocalDescription(answer);
+                    await set(ref(db,'reproductor_control/phone_audio/answer'),{type:answer.type,sdp:answer.sdp});
+                    onChildAdded(ref(db,'reproductor_control/phone_audio/controllerIce'),async child=>{
+                        if(!senderPeer||!senderPeer.remoteDescription)return;
+                        try{await senderPeer.addIceCandidate(new RTCIceCandidate(child.val()));}catch(e){}
+                    });
+                }catch(e){console.warn('No se pudo enviar audio al controlador:',e);}
+            });
+
+            let lastPhoneReconnectRequest = 0;
+            onValue(ref(db, 'reproductor_control/phone_audio/reconnectRequest'), snap => {
+                const request = snap.val();
+                if (window.currentRole === 'controller' && request && request.timestamp > lastPhoneReconnectRequest) {
+                    lastPhoneReconnectRequest = request.timestamp;
+                    window.toggleRemoteAudio(true);
+                }
+            });
+
+            // Estado de conexión: el controlador puede volver a intentar sin cambiar de modo.
+            onValue(ref(db,'reproductor_control/status'),snap=>{
+                const st=snap.val();
+                if(st&&window.currentRole==='controller'&&!receiverPeer) updateRemoteAudioButton(false);
+            });
+
+            window.syncLibraryToFirebase = function() {
+                if (window.currentRole === 'controlled') {
+                    const libraryData = {
+                        estructuraCarpetas: {},
+                        todasLasPistas: todasLasPistas.map(p => ({
+                            nombre: p.nombre, carpeta: p.carpeta,
+                            size: p.size || 0, lastModified: p.lastModified || 0
+                        }))
+                    };
+                    Object.keys(estructuraCarpetas).forEach(folder => {
+                        libraryData.estructuraCarpetas[folder] = estructuraCarpetas[folder].map(p => ({
+                            nombre: p.nombre, path: p.path,
+                            size: p.size || 0, lastModified: p.lastModified || 0
+                        }));
+                    });
+                    if(window.FranklinLAN && window.FranklinLAN.connected) window.FranklinLAN.send('library',libraryData);
+                    else set(ref(db, 'reproductor_control/library'), libraryData);
+                }
+            };
+
+            function executeIncomingCommand(cmd) {
+                if(!cmd || window.currentRole !== 'controlled') return;
+                if (cmd.engine === 'system') { if (cmd.type === 'SWITCH_VIEW') window.switchView(cmd.value, true); return; }
+                if(cmd.type === 'PLAY') window.executeLocalPlay();
+                else if(cmd.type === 'PAUSE') window.executeLocalPause();
+                else if(cmd.type === 'NEXT') window.executeLocalNext();
+                else if(cmd.type === 'PREV') window.executeLocalPrev();
+                else if(cmd.type === 'SET_VOLUME') window.executeLocalSetVolume(cmd.value);
+                else if(cmd.type === 'SET_STREAM_VOLUME') window.executeLocalSetStreamVolume(cmd.value);
+                else if(cmd.type === 'LOAD_SORT_METADATA') window.prepareFolderSortMetadata(cmd.value).then(() => window.syncLibraryToFirebase());
+                else if(cmd.type === 'PLAY_TRACK') window.executeLocalPlayTrack(cmd.value);
+                else if(cmd.type === 'START_TIMER') window.executeLocalStartTimer(cmd.value);
+                else if(cmd.type === 'CANCEL_TIMER') window.executeLocalCancelTimer();
+                else if(cmd.type === 'START_AUTOPLAY') window.executeLocalStartAutoPlay(cmd.value);
+                else if(cmd.type === 'CANCEL_AUTOPLAY') window.executeLocalCancelAutoPlay();
+                else if(cmd.type === 'SEEK') window.executeLocalSeek(cmd.value);
+                else if(cmd.type === 'TOGGLE_SHUFFLE') window.executeLocalToggleShuffle();
+                else if(cmd.type === 'TOGGLE_REPEAT') window.executeLocalToggleRepeat();
+            }
+            async function handleLocalTVOffer(offer) {
+                if (window.currentRole !== 'controlled' || !offer || !offer.type || !offer.sdp) return;
+                try {
+                    if (localTvPeer) { try { localTvPeer.close(); } catch (_) {} }
+                    const stream = window.__franklinGetAudioStream && window.__franklinGetAudioStream();
+                    if (!stream) throw new Error('Inicia una canción en el teléfono antes de conectar el TV.');
+                    localTvPeer = new RTCPeerConnection(window.FranklinLAN && window.FranklinLAN.connected ? {iceServers:[]} : rtcConfig);
+                    localTvIceQueue = [];
+                    stream.getAudioTracks().forEach(track => localTvPeer.addTrack(track, stream));
+                    localTvPeer.onicecandidate = e => { if (e.candidate && window.FranklinLAN) window.FranklinLAN.send('rtc-ice-phone', e.candidate.toJSON()); };
+                    localTvPeer.ontrack = e => handleIncomingMic(localTvPeer, e);
+                    localTvPeer.onconnectionstatechange = () => console.info('TV LAN WebRTC:', localTvPeer && localTvPeer.connectionState);
+                    await localTvPeer.setRemoteDescription(new RTCSessionDescription(offer));
+                    await attachMicToPeer(localTvPeer);
+                    const answer = await localTvPeer.createAnswer();
+                    await localTvPeer.setLocalDescription(answer);
+                    window.FranklinLAN.send('rtc-answer', {type:answer.type,sdp:answer.sdp});
+                    for (const candidate of localTvIceQueue.splice(0)) { try { await localTvPeer.addIceCandidate(new RTCIceCandidate(candidate)); } catch (_) {} }
+                } catch (e) { console.warn('Audio TV por LAN:', e); }
+            }
+            window.addEventListener('franklin:lan', event => {
+                const m=event.detail||{};
+                if(m.type==='command') executeIncomingCommand(m.payload);
+                else if(m.type==='rtc-offer') handleLocalTVOffer(m.payload);
+                else if(m.type==='rtc-ice-tv' && m.payload) {
+                    if(localTvPeer && localTvPeer.remoteDescription) localTvPeer.addIceCandidate(new RTCIceCandidate(m.payload)).catch(()=>{});
+                    else localTvIceQueue.push(m.payload);
+                }
+            });
+            window.addEventListener('franklin:lan-status', event => { document.documentElement.dataset.lan=event.detail&&event.detail.connected?'online':'offline'; if(event.detail&&event.detail.connected&&window.currentRole==='controlled'&&window.syncLibraryToFirebase)window.syncLibraryToFirebase(); });
+            let lastCommandTimestamp = 0;
+            onValue(ref(db, 'reproductor_control/command'), (snapshot) => {
+                const cmd = snapshot.val();
+                if(cmd && cmd.timestamp > lastCommandTimestamp) {
+                    lastCommandTimestamp = cmd.timestamp;
+                    executeIncomingCommand(cmd);
+                }
+            });
+
+            let lastSettingsTimestamp = 0;
+            onValue(ref(db, 'reproductor_control/settings'), (snapshot) => {
+                const settings = snapshot.val();
+                if(settings && settings.timestamp > lastSettingsTimestamp) { lastSettingsTimestamp = settings.timestamp; if(settings.sender !== window.currentRole) { if(window.applySyncedSettings) window.applySyncedSettings(settings); } }
+            });
+
+            onValue(ref(db, 'reproductor_control/library'), (snapshot) => {
+                if (window.currentRole === 'controller') { const data = snapshot.val(); if (data) { estructuraCarpetas = data.estructuraCarpetas || {}; todasLasPistas = data.todasLasPistas || []; if (window.isRemoteConnected) renderizarEstructuraCarpetasUI(); } }
+            });
+
+            let remoteTimeout;
+            onValue(ref(db, 'reproductor_control/status'), (snapshot) => {
+                const status = snapshot.val();
+                if(status) {
+                    window.isRemoteConnected = true;
+                    if (window.currentRole === 'controller' && window.isConnectingRemote) { window.showCustomLoading('', false); window.isConnectingRemote = false; renderizarEstructuraCarpetasUI(); }
+                    clearTimeout(remoteTimeout); remoteTimeout = setTimeout(() => { window.isRemoteConnected = false; if(window.currentRole === 'controller') renderizarEstructuraCarpetasUI(); }, 6000);
+
+                    if(window.currentRole === 'controller') {
+                        if (status.activeEngine && status.activeEngine !== state.activeEngine) window.switchView(status.activeEngine, true);
+                        
+                        const cleanTitle = status.trackName ? status.trackName.replace(/\.[^/.]+$/, "") : "Ninguna pista seleccionada";
+                        document.getElementById('mini-title').textContent = cleanTitle; document.getElementById('full-title').textContent = cleanTitle;
+                        
+                        state.isShuffle = status.isShuffle || false; state.repeatMode = status.repeatMode || 0;
+                        if (window.updateShuffleUI) window.updateShuffleUI();
+                        if (window.updateRepeatUI) window.updateRepeatUI();
+
+                        if (Date.now() > window.ignoreStatusUntil) {
+                            state.isPlaying = status.isPlaying;
+                            const playIcon = document.getElementById('full-play-icon'); const miniPlayIcon = document.getElementById('mini-play-icon'); const logoIcon = document.getElementById('logo-icon');
+                            if(status.isPlaying) {
+                                if(playIcon) playIcon.className = "fas fa-pause text-slate-950 text-2xl";
+                                if(miniPlayIcon) miniPlayIcon.className = "fas fa-pause text-xs";
+                                if(logoIcon) logoIcon.classList.add('fa-spin');
+                                document.getElementById('mini-player').classList.remove('hidden');
+                            } else {
+                                if(playIcon) playIcon.className = "fas fa-play text-slate-950 text-2xl ml-1";
+                                if(miniPlayIcon) miniPlayIcon.className = "fas fa-play text-xs";
+                                if(logoIcon) logoIcon.classList.remove('fa-spin');
+                            }
+                        }
+
+                        if (!window.isDraggingVolume && Number.isFinite(Number(status.volume))) {
+                            state.isMuted = status.isMuted === true || Number(status.volume) === 0;
+                            if (Number(status.volume) > 0) state.lastVolume = Number(status.volume);
+                            window.updateLocalVolumeUI(status.volume);
+                            if (window.currentRole === 'controller' && window.updateHeaderRemoteVolumeUI) {
+                                window.updateHeaderRemoteVolumeUI(status.volume);
+                            }
+                        }
+                        if (!window.isDraggingProgress && status.activeEngine === 'local') { document.getElementById('progress-bar').value = status.progress; document.getElementById('time-current').textContent = status.timeCurrent; document.getElementById('time-total').textContent = status.timeTotal; }
+                    }
+                }
+            });
+        } catch(e) { console.warn("Modo sin conexión Firebase:", e); }
+    </script>
+<script>
+        let estructuraCarpetas = {}; let todasLasPistas = []; let indicePistaActual = -1;
+        Object.defineProperty(window, 'indicePistaActual', { configurable:true, get:()=>indicePistaActual, set:v=>{indicePistaActual=v;} });
+                let isFallbackMode = false; window.isRemoteConnected = false; window.isConnectingRemote = false; window.currentPlayId = 0;
+        window.isDraggingVolume = false; window.isDraggingProgress = false; window.ignoreStatusUntil = 0; 
+        window.currentRole = 'controlled'; 
+
+        const state = { isPlaying: false, isShuffle: false, repeatMode: 0, lastVolume: 0.8, activeEngine: 'library', isMediaLocked: false, isMuted: false };
+        const supportedExtensions = ['.mp3', '.wav', '.m4a', '.ogg', '.flac', '.aac', '.mp4', '.mkv', '.webm', '.jpg', '.jpeg', '.png', '.gif', '.webp'];
+
+        window.addEventListener('load', () => {
+            history.replaceState({page: 'init'}, '');
+            history.pushState({view: 'library'}, '');
+        });
+
+        window.addEventListener('popstate', (e) => {
+            const st = e.state;
+            if (window.__franklinMusicOnlyActive) {
+                window.exitMusicOnlyMode(true);
+                return;
+            }
+            
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+                if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+                if(window.AndroidInterface && window.AndroidInterface.exitFullscreen) window.AndroidInterface.exitFullscreen();
+                history.pushState(st, ''); return;
+            }
+
+            if (!document.getElementById('settings-modal').classList.contains('hidden')) {
+                closeSettings(true); history.pushState(st, ''); return;
+            }
+
+            if (st && st.folder && window.__folderState && window.__folderState.openedFolder) {
+                switchView('library', false, true);
+                renderizarEstructuraCarpetasUI();
+                return;
+            }
+            const activeViewNow = document.querySelector('.view-section.active');
+            if (activeViewNow && activeViewNow.id === 'view-library' && window.__folderState && window.__folderState.openedFolder) {
+                window.__folderState.openedFolder = null;
+                renderizarEstructuraCarpetasUI();
+                history.pushState({view: 'library'}, '');
+                return;
+            }
+
+            if (st && st.view) {
+                switchView(st.view, false, true);
+            } else {
+                if (window.AndroidInterface && window.AndroidInterface.closeApp) {
+                    window.AndroidInterface.closeApp();
+                } else {
+                    history.back();
+                }
+            }
+        });
+
+        let touchStartX = 0; let touchEndX = 0;
+        const playerArea = document.getElementById('swipe-area-player');
+
+        if (playerArea) {
+            playerArea.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+            playerArea.addEventListener('touchend', e => { 
+                touchEndX = e.changedTouches[0].screenX; 
+                if(!state.isMediaLocked) handleSwipeGesture(); 
+            }, {passive: true});
+        }
+
+        function handleSwipeGesture() {
+            if (indicePistaActual === -1) return;
+            const pista = todasLasPistas[indicePistaActual];
+            const ext = pista.nombre.slice(pista.nombre.lastIndexOf('.')).toLowerCase();
+            if (['.mp4', '.mkv', '.webm', '.jpg', '.jpeg', '.png', '.gif', '.webp'].includes(ext)) {
+                if (touchEndX - touchStartX < -60) nextTrack();
+                else if (touchEndX - touchStartX > 60) prevTrack();
+            }
+        }
+
+        window.toggleMediaLock = function(e) {
+            if(e) e.stopPropagation();
+            state.isMediaLocked = !state.isMediaLocked;
+            const btn = document.getElementById('btn-media-lock');
+            if(btn) btn.innerHTML = state.isMediaLocked ? '<i class="fas fa-lock text-pink-400"></i>' : '<i class="fas fa-unlock"></i>';
+        };
+
+        window.toggleMediaFullscreen = async function(e) {
+            if(e) e.stopPropagation();
+            const container = document.getElementById('media-visual-container');
+            const video = document.getElementById('main-video-viewer');
+            
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                try {
+                    if (container.requestFullscreen) await container.requestFullscreen();
+                    else if (container.webkitRequestFullscreen) await container.webkitRequestFullscreen();
+                    if (screen.orientation && screen.orientation.lock && video && !video.classList.contains('hidden') && video.videoWidth > 0) {
+                        if(video.videoWidth > video.videoHeight) await screen.orientation.lock('landscape').catch(()=>{});
+                        else await screen.orientation.lock('portrait').catch(()=>{});
+                    }
+                    if(window.AndroidInterface && window.AndroidInterface.enterFullscreen) window.AndroidInterface.enterFullscreen();
+                } catch(err) {}
+            } else {
+                if (document.exitFullscreen) await document.exitFullscreen();
+                else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+                if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+                if(window.AndroidInterface && window.AndroidInterface.exitFullscreen) window.AndroidInterface.exitFullscreen();
+            }
+        };
+
+        window.switchView = function(viewId, fromRemote = false, fromHistory = false) {
+            document.querySelectorAll('.view-section').forEach(section => section.classList.remove('active'));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.add('active');
+
+            ['library', 'player'].forEach(id => {
+                const el = document.getElementById(`nav-${id}`);
+                if(el) { if (id === viewId) el.classList.add('text-[var(--primary-color)]'); else el.classList.remove('text-[var(--primary-color)]'); }
+            });
+
+            state.activeEngine = viewId;
+            if(!fromHistory) history.pushState({view: viewId}, '');
+            if (!fromRemote && window.currentRole === 'controller' && window.sendFirebaseCommand) window.sendFirebaseCommand('SWITCH_VIEW', viewId, 'system');
+            reportStatusToFirebase();
+        };
+
+        window.addEventListener('offline', () => { document.getElementById('offline-overlay').classList.remove('hidden'); });
+        window.addEventListener('online', () => { document.getElementById('offline-overlay').classList.add('hidden'); });
+
+        window.checkNetwork = function() {
+            if(navigator.onLine) document.getElementById('offline-overlay').classList.add('hidden');
+            else { const icon = document.querySelector('.offline-pulse'); icon.classList.remove('offline-pulse'); void icon.offsetWidth; icon.classList.add('offline-pulse'); }
+        };
+
+        window.showCustomLoading = function(msg, show, submsg = "", isError = false) {
+            const overlay = document.getElementById('loading-overlay');
+            if(!overlay) return;
+            if(show) {
+                document.getElementById('loading-msg').textContent = msg;
+                document.getElementById('loading-submsg').textContent = submsg;
+                if(isError) { 
+                    document.getElementById('loading-spinner').classList.add('hidden'); 
+                    document.getElementById('loading-error-icon').classList.remove('hidden');
+                    document.getElementById('loading-error-actions').classList.remove('hidden');
+                } else { 
+                    document.getElementById('loading-spinner').classList.remove('hidden'); 
+                    document.getElementById('loading-error-icon').classList.add('hidden');
+                    document.getElementById('loading-error-actions').classList.add('hidden'); 
+                }
+                overlay.classList.remove('hidden');
+            } else { overlay.classList.add('hidden'); document.getElementById('loading-error-actions')?.classList.add('hidden'); }
+        };
+
+        window.cancelarAvisoConexion = function() {
+            window.isConnectingRemote = false;
+            window.showCustomLoading('', false);
+            if (window.currentRole === 'controller') renderizarEstructuraCarpetasUI();
+        };
+
+        function saveCatalogMeta() { localStorage.setItem('franklin_pro_has_catalog', 'true'); }
+        window.reintentarConexion = function() {
+            window.isConnectingRemote = true; showCustomLoading('Reconectando con el reproductor...', true, '');
+            setTimeout(() => {
+                if (window.isConnectingRemote && !window.isRemoteConnected) {
+                    showCustomLoading('Fallo la conexión.', true, 'Asegúrese de que el reproductor esté activo.', true);
+                    window.isConnectingRemote = false; renderizarEstructuraCarpetasUI();
+                } else if (window.isRemoteConnected) { showCustomLoading('', false); renderizarEstructuraCarpetasUI(); }
+            }, 3500); 
+        };
+
+        function switchRole(role) {
+            window.currentRole = role;
+            setTimeout(() => { if(window.updateRemoteAudioButtonState) window.updateRemoteAudioButtonState(); }, 0);
+            if (role !== 'controller' && window.disconnectRemoteAudio) window.disconnectRemoteAudio();
+            const playerBtn = document.getElementById('role-player-btn'); const controllerBtn = document.getElementById('role-controller-btn');
+            if(role === 'controller') {
+                if(playerBtn) playerBtn.className = "px-2 sm:px-3 py-1 rounded-full transition-all text-gray-400 flex items-center";
+                if(controllerBtn) controllerBtn.className = "px-2 sm:px-3 py-1 rounded-full transition-all bg-pink-500 text-white flex items-center";
+                if(!mainAudio.paused) mainAudio.pause(); const mainVideo = document.getElementById('main-video-viewer'); if(mainVideo && !mainVideo.paused) mainVideo.pause();
+                mainAudio.src = ""; state.isPlaying = false; window.currentPlayId = (window.currentPlayId || 0) + 1; updateUIIcons();
+                if (!window.isRemoteConnected) {
+                    window.isConnectingRemote = true; showCustomLoading('Cargando, conectándose con el otro dispositivo...', true, '');
+                    setTimeout(() => {
+                        if (window.isConnectingRemote && !window.isRemoteConnected) {
+                            showCustomLoading('Fallo la conexión.', true, 'Por favor, conecte el otro dispositivo.', true); window.isConnectingRemote = false; renderizarEstructuraCarpetasUI();
+                        }
+                    }, 3500);
+                } else renderizarEstructuraCarpetasUI();
+            } else {
+                if(playerBtn) playerBtn.className = "px-2 sm:px-3 py-1 rounded-full transition-all bg-pink-500 text-white flex items-center";
+                if(controllerBtn) controllerBtn.className = "px-2 sm:px-3 py-1 rounded-full transition-all text-gray-400 flex items-center";
+                window.isConnectingRemote = false; showCustomLoading('', false); renderizarEstructuraCarpetasUI();
+            }
+            localStorage.setItem('franklin_pro_role', role); updateFilePickerVisibility(); 
+        }
+
+        function updateFilePickerVisibility() {
+            const remoteAudioBtn = document.getElementById('btn-remote-audio');
+            if (remoteAudioBtn) { remoteAudioBtn.classList.remove('hidden'); remoteAudioBtn.disabled = window.currentRole !== 'controller'; remoteAudioBtn.style.opacity = window.currentRole === 'controller' ? '1' : '.38'; }
+            const pickerBtn = document.getElementById('sd-folder-picker-btn'); const placeholderBox = document.getElementById('sd-placeholder-box');
+            const localMuteBtn = document.getElementById('local-mute-btn');
+            if (localMuteBtn) localMuteBtn.style.display = window.currentRole === 'controller' ? 'none' : 'inline-flex';
+            if (window.currentRole === 'controller') {
+                if (pickerBtn) pickerBtn.style.setProperty('display', 'none', 'important');
+                if (placeholderBox) placeholderBox.style.setProperty('display', 'none', 'important');
+            } else {
+                if (pickerBtn) pickerBtn.style.setProperty('display', 'flex', 'important');
+                if (placeholderBox && Object.keys(estructuraCarpetas).length === 0) placeholderBox.style.setProperty('display', 'block', 'important');
+            }
+        }
+
+        const dbName = "FranklinProDB", storeName = "FolderStore";
+        function openDatabase() { return new Promise((resolve, reject) => { const request = indexedDB.open(dbName, 1); request.onupgradeneeded = (e) => { e.target.result.createObjectStore(storeName); }; request.onsuccess = (e) => resolve(e.target.result); request.onerror = (e) => reject(e.target.error); }); }
+        async function saveFolderHandle(handle) { try { const db = await openDatabase(); const tx = db.transaction(storeName, "readwrite"); await tx.objectStore(storeName).put(handle, "rootDirectory"); } catch (err) {} }
+        async function getSavedFolderHandle() { try { const db = await openDatabase(); const tx = db.transaction(storeName, "readonly"); return await new Promise((resolve, reject) => { const req = tx.objectStore(storeName).get("rootDirectory"); req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); }); } catch (err) { return null; } }
+
+        let scanStats = { processed: 0, total: 0, found: 0, percent: 0 };
+
+        window.updateScanProgress = function(count, percent) {
+            const countEl = document.getElementById('loading-track-count');
+            const barEl = document.getElementById('loading-progress-bar');
+            const percentEl = document.getElementById('loading-percent');
+            if (countEl) countEl.textContent = `${count} ${count === 1 ? 'pista encontrada' : 'pistas encontradas'}`;
+            if (barEl) barEl.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+            if (percentEl) percentEl.textContent = `${Math.max(0, Math.min(100, Math.round(percent)))}%`;
+        };
+
+        function beginFolderScan() {
+            scanStats = { processed: 0, total: 0, found: 0, percent: 0 };
+            window.updateScanProgress(0, 0);
+        }
+
+        function refreshFolderScanProgress() {
+            const estimated = scanStats.total > 0
+                ? Math.min(95, (scanStats.processed / scanStats.total) * 95)
+                : 0;
+            scanStats.percent = Math.max(scanStats.percent, estimated);
+            window.updateScanProgress(scanStats.found, scanStats.percent);
+        }
+
+        async function prepareFolderSortMetadata(sortMode = folderSort) {
+            if (sortMode !== 'size' && sortMode !== 'date') return;
+            const pending = todasLasPistas.filter(p => p.manejador && !p._metadataLoaded);
+            await Promise.all(pending.map(async pista => {
+                try {
+                    const file = await pista.manejador.getFile();
+                    pista.size = file.size || 0;
+                    pista.lastModified = file.lastModified || 0;
+                } catch (e) {
+                    pista.size = pista.size || 0;
+                    pista.lastModified = pista.lastModified || 0;
+                }
+                pista._metadataLoaded = true;
+            }));
+        }
+        window.prepareFolderSortMetadata = prepareFolderSortMetadata;
+
+        window.solicitarAccAccessCarpeta = async function() {
+            if (window.currentRole === 'controller') return;
+            if (!window.showDirectoryPicker) {
+                document.getElementById('fallback-folder-picker').click();
+                return;
+            }
+            try {
+                const directorioManejador = await window.showDirectoryPicker({ mode: 'read' });
+                showCustomLoading('Cargando pistas de audio', true, 'Escaneando carpetas recursivamente...');
+                beginFolderScan();
+                isFallbackMode = false;
+                estructuraCarpetas = {};
+                todasLasPistas = [];
+                await saveFolderHandle(directorioManejador);
+                await procesarDirectoriosRecursivos(directorioManejador, '');
+                await prepareFolderSortMetadata();
+                await setupInitialFolderPointer();
+                window.updateScanProgress(scanStats.found, 100);
+                setTimeout(() => showCustomLoading('', false), 220);
+            } catch (err) {
+                showCustomLoading('', false);
+                if (err && err.name === 'AbortError') return;
+                document.getElementById('fallback-folder-picker').click();
+            }
+        };
+
+        window.procesarCarpetaFallback = async function(files) {
+            if (window.currentRole === 'controller' || !files || files.length === 0) return;
+            showCustomLoading('Cargando pistas de audio', true, 'Leyendo archivos seleccionados...');
+            beginFolderScan();
+            isFallbackMode = true;
+            estructuraCarpetas = {};
+            todasLasPistas = [];
+            const list = Array.from(files);
+            scanStats.total = list.length;
+            for (let index = 0; index < list.length; index++) {
+                const file = list[index];
+                const dotIdx = file.name.lastIndexOf('.');
+                if (dotIdx !== -1) {
+                    const ext = file.name.slice(dotIdx).toLowerCase();
+                    if (supportedExtensions.includes(ext)) {
+                        let rutaPadre = '';
+                        if (file.webkitRelativePath) {
+                            const partes = file.webkitRelativePath.split('/');
+                            partes.shift();
+                            partes.pop();
+                            rutaPadre = partes.join('/');
+                        }
+                        const nombreCarpeta = rutaPadre || 'Raíz';
+                        const pista = {
+                            nombre: file.name,
+                            carpeta: nombreCarpeta,
+                            path: rutaPadre,
+                            fileObject: file,
+                            size: file.size || 0,
+                            lastModified: file.lastModified || 0,
+                            _metadataLoaded: true
+                        };
+                        if (!estructuraCarpetas[nombreCarpeta]) estructuraCarpetas[nombreCarpeta] = [];
+                        estructuraCarpetas[nombreCarpeta].push(pista);
+                        todasLasPistas.push(pista);
+                        scanStats.found++;
+                    }
+                }
+                scanStats.processed = index + 1;
+                refreshFolderScanProgress();
+            }
+            await setupInitialFolderPointer();
+            window.updateScanProgress(scanStats.found, 100);
+            setTimeout(() => showCustomLoading('', false), 220);
+        };
+
+        async function procesarDirectoriosRecursivos(manejador, rutaPadre) {
+            let entries = [];
+            try {
+                for await (const entrada of manejador.values()) entries.push(entrada);
+            } catch (e) {
+                console.warn('No se pudo leer un directorio:', rutaPadre, e);
+                return;
+            }
+
+            scanStats.total += entries.length;
+            refreshFolderScanProgress();
+
+            await Promise.all(entries.map(async entrada => {
+                scanStats.processed++;
+                if (entrada.kind === 'directory') {
+                    const ruta = rutaPadre ? `${rutaPadre}/${entrada.name}` : entrada.name;
+                    await procesarDirectoriosRecursivos(entrada, ruta);
+                    return;
+                }
+                if (entrada.kind !== 'file') {
+                    refreshFolderScanProgress();
+                    return;
+                }
+
+                const dotIdx = entrada.name.lastIndexOf('.');
+                if (dotIdx === -1) {
+                    refreshFolderScanProgress();
+                    return;
+                }
+                const ext = entrada.name.slice(dotIdx).toLowerCase();
+                if (supportedExtensions.includes(ext)) {
+                    const nombreCarpeta = rutaPadre || 'Raíz';
+                    const pista = {
+                        nombre: entrada.name,
+                        carpeta: nombreCarpeta,
+                        path: rutaPadre,
+                        manejador: entrada,
+                        size: 0,
+                        lastModified: 0,
+                        _metadataLoaded: false
+                    };
+                    if (!estructuraCarpetas[nombreCarpeta]) estructuraCarpetas[nombreCarpeta] = [];
+                    estructuraCarpetas[nombreCarpeta].push(pista);
+                    todasLasPistas.push(pista);
+                    scanStats.found++;
+                }
+                refreshFolderScanProgress();
+            }));
+        }
+
+        async function setupInitialFolderPointer() {
+            renderizarEstructuraCarpetasUI();
+            saveCatalogMeta();
+            if (window.syncLibraryToFirebase) window.syncLibraryToFirebase();
+        }
+
+        async function attemptAutoLoadFolder() {
+            if (!window.showDirectoryPicker) return; 
+            const savedHandle = await getSavedFolderHandle();
+            if (savedHandle) {
+                try {
+                    if (await savedHandle.queryPermission({ mode: 'read' }) === 'granted') {
+                        showCustomLoading('Cargando pistas de audio', true, 'Escaneando carpetas recursivamente...');
+                        beginFolderScan();
+                        isFallbackMode = false; estructuraCarpetas = {}; todasLasPistas = [];
+                        await procesarDirectoriosRecursivos(savedHandle, '');
+                        await prepareFolderSortMetadata();
+                        await setupInitialFolderPointer();
+                        window.updateScanProgress(scanStats.found, 100);
+                        setTimeout(() => showCustomLoading('', false), 220);
+                    }
+                } catch (err) {}
+            }
+        }
+
+        let openedFolder = null, folderView = 'list', folderSort = 'name'; 
+        window.__folderState = {
+            get openedFolder() { return openedFolder }, set openedFolder(v) { openedFolder = v },
+            get folderView() { return folderView }, set folderView(v) { folderView = v },
+            get folderSort() { return folderSort }, set folderSort(v) { folderSort = v },
+        };
+
+        function renderizarEstructuraCarpetasUI() {
+            const fileListEl = document.getElementById('file-list'); if(!fileListEl) return;
+            const tools = document.getElementById('folder-tools');
+            const keys = Object.keys(estructuraCarpetas || {});
+            
+            if (window.currentRole === 'controller' && !window.isRemoteConnected) {
+                if(tools) tools.classList.add('hidden');
+                fileListEl.className='flex-1 min-h-0 overflow-y-auto p-4 space-y-2 pb-28';
+                fileListEl.innerHTML=`<div class="text-center text-gray-500 mt-16 px-4"><div class="w-16 h-16 bg-slate-800/40 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-plug-circle-xmark text-3xl opacity-40" style="color:var(--primary-color)"></i></div><h3 class="text-white font-semibold mb-2">Dispositivo Desconectado</h3><p class="text-xs text-gray-400 mb-5">Conecta el otro dispositivo para controlar la música.</p><button onclick="window.reintentarConexion()" class="bg-slate-800 text-white text-xs px-6 py-3 rounded-xl font-bold">Reintentar</button></div>`;
+                return;
+            }
+
+            if(openedFolder && !Object.prototype.hasOwnProperty.call(estructuraCarpetas, openedFolder)) openedFolder = null;
+
+            if(openedFolder) {
+                if(tools) tools.classList.remove('hidden');
+                const title = document.getElementById('opened-folder-name'); if(title) title.textContent = openedFolder;
+                
+                fileListEl.className = 'flex-1 min-h-0 overflow-y-auto p-4 pb-28 ' + (folderView === 'grid' ? 'folder-grid' : folderView === 'compact' ? 'folder-compact' : '');
+                fileListEl.innerHTML = '';
+                
+                const pistas = [...(estructuraCarpetas[openedFolder] || [])];
+                const getIdx = p => todasLasPistas.findIndex(x => x.nombre === p.nombre && x.carpeta === openedFolder);
+                const fileDate = p => {
+                    const raw = p.lastModified || p.dateAdded || p.fileObject?.lastModified || p.file?.lastModified || p.manejador?.lastModified || 0;
+                    const numeric = Number(raw);
+                    if (Number.isFinite(numeric) && numeric > 0) return numeric;
+                    const parsed = Date.parse(raw);
+                    return Number.isFinite(parsed) ? parsed : 0;
+                };
+
+                pistas.sort((x, y) => {
+                    if (folderSort === 'type') return (x.nombre.split('.').pop() || '').localeCompare(y.nombre.split('.').pop() || '');
+                    if (folderSort === 'size') return (Number(y.size) || 0) - (Number(x.size) || 0);
+                    if (folderSort === 'date') return fileDate(y) - fileDate(x) || x.nombre.localeCompare(y.nombre, undefined, {numeric: true, sensitivity: 'base'});
+                    if (folderSort === 'duration') return (Number(y.duration) || 0) - (Number(x.duration) || 0);
+                    return x.nombre.localeCompare(y.nombre, undefined, {numeric: true, sensitivity: 'base'});
+                });
+
+                if(!pistas.length) { fileListEl.innerHTML = '<p class="text-center text-gray-400 mt-10">Esta carpeta está vacía.</p>'; return; }
+
+                pistas.forEach(pista => {
+                    const idx = getIdx(pista), ext = (pista.nombre.slice(pista.nombre.lastIndexOf('.')) || '').toLowerCase();
+                    let ico = 'fa-play'; if(['.mp4','.mkv','.webm'].includes(ext)) ico = 'fa-video'; else if(['.jpg','.jpeg','.png','.gif','.webp'].includes(ext)) ico = 'fa-image';
+                    
+                    const item = document.createElement('div');
+                    item.className = 'cancion-item-ui flex items-center p-3.5 cursor-pointer hover:bg-slate-800/60 transition-all justify-between group border-b border-white/5 ' + (indicePistaActual === idx ? 'is-current-track' : '');
+                    item.id = 'item-track-' + idx;
+                    
+                    const iconBox = document.createElement('div');
+                    iconBox.className = 'w-9 h-9 bg-slate-950 rounded-xl flex items-center justify-center border border-white/10 shrink-0';
+                    iconBox.innerHTML = '<i class="fas ' + ico + ' text-xs text-cyan-300"></i>';
+                    
+                    const name = document.createElement('span');
+                    name.className = 'text-xs font-bold text-gray-100 break-words';
+                    name.textContent = pista.nombre.replace(/\.[^/.]+$/, '');
+                    
+                    const left = document.createElement('div');
+                    left.className = 'flex items-center gap-3 min-w-0';
+                    left.append(iconBox, name);
+                    item.append(left);
+                    
+                    item.onclick = e => {
+                        e.stopPropagation();
+                        if(window.currentRole === 'controller' && window.sendFirebaseCommand) window.sendFirebaseCommand('PLAY_TRACK', idx);
+                        else playTrack(idx);
+                    };
+                    fileListEl.appendChild(item);
+                });
+                if(window.refreshCurrentTrackHighlight) window.refreshCurrentTrackHighlight();
+            } else {
+                if(tools) tools.classList.add('hidden');
+                fileListEl.className = 'flex-1 min-h-0 overflow-y-auto p-4 pb-28 space-y-2';
+                fileListEl.innerHTML = '';
+                
+                if(keys.length === 0) {
+                    fileListEl.innerHTML = `<div class="text-center text-gray-500 mt-14 px-4"><div class="w-16 h-16 bg-slate-800/40 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-music text-3xl opacity-40" style="color:var(--primary-color)"></i></div><h3 class="text-white font-semibold mb-2">${window.currentRole==='controller'?'Biblioteca Remota Vacía':'Selecciona tu Carpeta Raíz'}</h3>${window.currentRole==='controller'?'':'<button onclick="solicitarAccAccessCarpeta()" class="bg-slate-800 text-white text-xs px-6 py-3 rounded-xl font-bold">Abrir Selector</button>'}</div>`;
+                    return;
+                }
+
+                keys.sort((x, y) => x.localeCompare(y, undefined, {numeric: true, sensitivity: 'base'})).forEach(nombre => {
+                    const bloque = document.createElement('div');
+                    bloque.className = 'mb-2';
+                    
+                    const header = document.createElement('button');
+                    header.type = 'button';
+                    header.className = 'w-full py-2 flex justify-between items-center text-left';
+                    
+                    const left = document.createElement('span');
+                    left.className = 'flex items-center gap-3 min-w-0';
+                    left.innerHTML = '<i class="fas fa-folder text-amber-400 text-lg"></i>';
+                    
+                    const nm = document.createElement('span');
+                    nm.className = 'text-sm font-bold truncate text-gray-100';
+                    nm.textContent = nombre.toUpperCase();
+                    left.append(nm);
+                    
+                    const count = document.createElement('span');
+                    count.className = 'text-xs text-gray-400 font-semibold';
+                    count.textContent = (estructuraCarpetas[nombre] || []).length + ' pistas';
+                    
+                    header.append(left, count);
+                    header.onclick = () => { openedFolder = nombre; history.pushState({folder: nombre}, ''); renderizarEstructuraCarpetasUI(); };
+                    bloque.append(header);
+                    fileListEl.append(bloque);
+                });
+            }
+        }
+
+        function updateMediaSession() {
+            if ('mediaSession' in navigator && indicePistaActual !== -1 && todasLasPistas[indicePistaActual]) {
+                const pista = todasLasPistas[indicePistaActual];
+                const appName = localStorage.getItem('franklin_pro_name') || "Music Franklin Pro";
+                navigator.mediaSession.metadata = new MediaMetadata({ 
+                    title: pista.nombre.replace(/\.[^/.]+$/, ""), 
+                    artist: appName, 
+                    album: "Directorio: " + pista.carpeta.toUpperCase(),
+                    artwork: [ { src: './icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: './icons/icon-512.png', sizes: '512x512', type: 'image/png' } ]
+                });
+                navigator.mediaSession.playbackState = state.isPlaying ? "playing" : "paused";
+                try {
+                    const media = getActiveMedia();
+                    if (media && Number.isFinite(media.duration) && media.duration > 0 &&
+                        typeof navigator.mediaSession.setPositionState === 'function') {
+                        navigator.mediaSession.setPositionState({
+                            duration: media.duration,
+                            playbackRate: media.playbackRate || 1,
+                            position: Math.min(media.currentTime || 0, media.duration)
+                        });
+                    }
+                } catch (_) {}
+            }
+        }
+
+        function initMediaSessionActions() {
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.setActionHandler('play', () => { togglePlay(); });
+                navigator.mediaSession.setActionHandler('pause', () => { togglePlay(); });
+                navigator.mediaSession.setActionHandler('previoustrack', () => { prevTrack(); });
+                navigator.mediaSession.setActionHandler('nexttrack', () => { nextTrack(); });
+                try { navigator.mediaSession.setActionHandler('seekbackward', e => { const m=getActiveMedia(); if(m) m.currentTime=Math.max(0,m.currentTime-(e.seekOffset||10)); }); } catch(_) {}
+                try { navigator.mediaSession.setActionHandler('seekforward', e => { const m=getActiveMedia(); if(m&&Number.isFinite(m.duration)) m.currentTime=Math.min(m.duration,m.currentTime+(e.seekOffset||10)); }); } catch(_) {}
+                try { navigator.mediaSession.setActionHandler('seekto', e => { const m=getActiveMedia(); if(m&&Number.isFinite(e.seekTime)) m.currentTime=Math.max(0,Math.min(m.duration||e.seekTime,e.seekTime)); }); } catch(_) {}
+            }
+        }
+
+        function reportStatusToFirebase() {
+            if(window.currentRole !== 'controlled') return;
+            let currentVol = mainAudio.volume;
+            if(window.updateFirebaseStatus) {
+                window.updateFirebaseStatus({
+                    activeEngine: state.activeEngine || 'library',
+                    streamVolume: remoteStreamVolume,
+                    trackName: todasLasPistas[indicePistaActual] ? todasLasPistas[indicePistaActual].nombre : "Ninguna pista seleccionada",
+                    indicePistaActual: indicePistaActual, isPlaying: state.isPlaying, volume: currentVol,
+                    isMuted: state.isMuted, progress: document.getElementById('progress-bar').value || 0, timeCurrent: document.getElementById('time-current').textContent || "0:00",
+                    timeTotal: document.getElementById('time-total').textContent || "0:00", isShuffle: state.isShuffle, repeatMode: state.repeatMode
+                });
+            }
+        }
+
+        const mainAudio = document.getElementById('main-audio'); 
+        const mainVideo = document.getElementById('main-video-viewer'); 
+        const mainImage = document.getElementById('main-image-viewer');
+        let currentBlobUrl = null;
+
+        function getActiveMedia() {
+            if (indicePistaActual === -1) return mainAudio; 
+            const pista = todasLasPistas[indicePistaActual]; 
+            if (!pista) return mainAudio;
+            const ext = pista.nombre.slice(pista.nombre.lastIndexOf('.')).toLowerCase(); 
+            if (['.mp4', '.mkv', '.webm'].includes(ext)) return mainVideo; 
+            return mainAudio;
+        }
+
+        window.playTrack = async function(index) {
+            if (index < 0 || index >= todasLasPistas.length) return; 
+            window.currentPlayId = (window.currentPlayId || 0) + 1; 
+            const myPlayId = window.currentPlayId;
+            
+            document.querySelectorAll('.cancion-item-ui').forEach(el => el.classList.remove('is-current-track'));
+            indicePistaActual = index; 
+            const pista = todasLasPistas[indicePistaActual]; 
+            const currentEl = document.getElementById(`item-track-${indicePistaActual}`);
+            if(currentEl) currentEl.classList.add('is-current-track');
+
+            // Mostrar inmediatamente el mini reproductor con el nombre de la canción seleccionada
+            const cleanName = pista.nombre.replace(/\.[^/.]+$/, "");
+            document.getElementById('mini-title').textContent = cleanName;
+            document.getElementById('full-title').textContent = cleanName;
+            const miniPlayerEl = document.getElementById('mini-player');
+            if (miniPlayerEl) miniPlayerEl.classList.remove('hidden');
+
+            try {
+                mainAudio.pause();
+                mainVideo.pause();
+                if(currentBlobUrl) {
+                    try { URL.revokeObjectURL(currentBlobUrl); } catch(_) {}
+                    currentBlobUrl = null;
+                }
+
+                let archivoFisico = null; 
+                if (isFallbackMode || pista.fileObject) {
+                    archivoFisico = pista.fileObject;
+                } else if (pista.manejador) { 
+                    const opts = { mode: 'read' }; 
+                    if ((await pista.manejador.queryPermission(opts)) !== 'granted') {
+                        await pista.manejador.requestPermission(opts);
+                    }
+                    archivoFisico = await pista.manejador.getFile(); 
+                }
+                if (!archivoFisico || myPlayId !== window.currentPlayId || window.currentRole === 'controller') return;
+                
+                currentBlobUrl = URL.createObjectURL(archivoFisico);
+                
+                const ext = pista.nombre.slice(pista.nombre.lastIndexOf('.')).toLowerCase(); 
+                const isVideo = ['.mp4', '.mkv', '.webm'].includes(ext); 
+                const isImage = ['.jpg', '.jpeg', '.png', '.gif', '.webp'].includes(ext); 
+                const isAudio = !isVideo && !isImage; 
+                const visualContainer = document.getElementById('media-visual-container');
+
+                if (isAudio) {
+                    document.getElementById('audio-cover-placeholder')?.classList.remove('hidden');
+                    visualContainer.classList.add('hidden');
+                    mainImage.classList.add('hidden');
+                    mainVideo.classList.add('hidden');
+                    
+                    mainAudio.src = currentBlobUrl;
+                    mainAudio.load();
+                    try {
+                        setupAudioEngine();
+                        if (audioCtx && audioCtx.state === 'suspended') {
+                            await audioCtx.resume();
+                        }
+                    } catch (audioCtxErr) {
+                        console.warn("AudioContext fallback:", audioCtxErr);
+                    }
+                    await mainAudio.play();
+                    state.isPlaying = true;
+                    maintainAudioContext();
+                } else if (isVideo) {
+                    document.getElementById('audio-cover-placeholder')?.classList.add('hidden');
+                    visualContainer.classList.remove('hidden');
+                    mainImage.classList.add('hidden');
+                    mainVideo.classList.remove('hidden');
+                    mainVideo.src = currentBlobUrl;
+                    mainVideo.load();
+                    await mainVideo.play();
+                    state.isPlaying = true;
+                } else if (isImage) {
+                    document.getElementById('audio-cover-placeholder')?.classList.add('hidden');
+                    visualContainer.classList.remove('hidden');
+                    mainVideo.classList.add('hidden');
+                    mainImage.classList.remove('hidden');
+                    mainImage.src = currentBlobUrl;
+                    state.isPlaying = false;
+                }
+
+                updateUIIcons();
+                updateMediaSession();
+                reportStatusToFirebase();
+            } catch (err) {
+                console.error("Error al cargar pista:", err);
+                state.isPlaying = false;
+                updateUIIcons();
+            }
+        };
+
+        window.togglePlay = function(event) {
+            if(event) event.stopPropagation();
+            if(window.currentRole === 'controller') { window.ignoreStatusUntil = Date.now() + 1500; state.isPlaying = !state.isPlaying; updateUIIcons(); if(window.sendFirebaseCommand) window.sendFirebaseCommand(state.isPlaying ? 'PLAY' : 'PAUSE', null); return; }
+            state.isPlaying ? window.executeLocalPause() : window.executeLocalPlay();
+        };
+        
+        window.executeLocalPlay = async function() {
+            if(todasLasPistas.length === 0) return;
+            if(indicePistaActual === -1) { playTrack(0); return; }
+            const activeMedia = getActiveMedia();
+            if(activeMedia === mainAudio) {
+                try {
+                    setupAudioEngine();
+                    if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+                } catch(_) {}
+            }
+            if(activeMedia.play) {
+                await activeMedia.play();
+                state.isPlaying = true;
+                maintainAudioContext();
+            }
+            updateUIIcons();
+            updateMediaSession();
+            reportStatusToFirebase();
+        };
+
+        window.executeLocalPause = function() {
+            const activeMedia = getActiveMedia();
+            if(activeMedia.pause) activeMedia.pause();
+            state.isPlaying = false;
+            stopAudioKeepAlive();
+            updateUIIcons();
+            updateMediaSession();
+            reportStatusToFirebase();
+        };
+
+        window.nextTrack = function(event) { if(event) event.stopPropagation(); window.currentRole === 'controller' ? (window.sendFirebaseCommand && window.sendFirebaseCommand('NEXT', null)) : window.executeLocalNext(); };
+        window.executeLocalNext = function() { if(todasLasPistas.length === 0) return; if(state.isShuffle) playTrack(Math.floor(Math.random() * todasLasPistas.length)); else { let nextIndex = indicePistaActual + 1; if(nextIndex >= todasLasPistas.length) { if(state.repeatMode === 1) nextIndex = 0; else return; } playTrack(nextIndex); } };
+        window.prevTrack = function(event) { if(event) event.stopPropagation(); window.currentRole === 'controller' ? (window.sendFirebaseCommand && window.sendFirebaseCommand('PREV', null)) : window.executeLocalPrev(); };
+        window.executeLocalPrev = function() { if(todasLasPistas.length === 0) return; playTrack(indicePistaActual - 1 < 0 ? todasLasPistas.length - 1 : indicePistaActual - 1); };
+        window.executeLocalPlayTrack = function(idx) { playTrack(idx); };
+
+        function updateUIIcons() {
+            const playIcon = document.getElementById('full-play-icon'); const miniPlayIcon = document.getElementById('mini-play-icon'); const logoIcon = document.getElementById('logo-icon');
+            if(state.isPlaying) { if(playIcon) playIcon.className = "fas fa-pause text-slate-950 text-2xl"; if(miniPlayIcon) miniPlayIcon.className = "fas fa-pause text-xs"; if(logoIcon) logoIcon.classList.add('fa-spin'); } 
+            else { if(playIcon) playIcon.className = "fas fa-play text-slate-950 text-2xl ml-1"; if(miniPlayIcon) miniPlayIcon.className = "fas fa-play text-xs"; if(logoIcon) logoIcon.classList.remove('fa-spin'); }
+        }
+
+        let lastFirebaseReportTime = 0;
+        function handleMediaTimeUpdate(mediaObj) {
+            if(mediaObj.duration) {
+                const c = mediaObj.currentTime, t = mediaObj.duration;
+                if (!window.isDraggingProgress) document.getElementById('progress-bar').value = (c / t) * 100;
+                document.getElementById('time-current').textContent = formatTime(c);
+                document.getElementById('time-total').textContent = formatTime(t);
+                const now = Date.now();
+                if(now - lastFirebaseReportTime > 2000) { lastFirebaseReportTime = now; reportStatusToFirebase(); }
+            }
+        }
+        function handleMediaEnded() { state.repeatMode === 2 ? (getActiveMedia().currentTime = 0, getActiveMedia().play()) : nextTrack(); }
+
+        if(mainAudio) { mainAudio.addEventListener('timeupdate', () => handleMediaTimeUpdate(mainAudio)); mainAudio.addEventListener('ended', handleMediaEnded); }
+        if(mainVideo) { mainVideo.addEventListener('timeupdate', () => handleMediaTimeUpdate(mainVideo)); mainVideo.addEventListener('ended', handleMediaEnded); }
+
+        window.seekTrack = function(val) { window.currentRole === 'controller' ? (window.sendFirebaseCommand && window.sendFirebaseCommand('SEEK', val)) : window.executeLocalSeek(val); };
+        window.executeLocalSeek = function(val) { const media = getActiveMedia(); if(media && media.duration) { media.currentTime = (val / 100) * media.duration; reportStatusToFirebase(); } };
+        window.updateLocalVolumeUI = function(val) {
+            const volume = Math.max(0, Math.min(1, Number(val) || 0));
+            ['mini-volume-slider', 'full-volume-slider'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && !window.isDraggingVolume) el.value = volume;
+            });
+            state.isMuted = volume === 0;
+        };
+        window.setVolume = function(val) {
+            const volume = Math.max(0, Math.min(1, Number(val) || 0));
+            if (volume > 0) state.lastVolume = volume;
+            window.updateLocalVolumeUI(volume);
+            if (window.currentRole === 'controller') {
+                if (window.sendFirebaseCommand) window.sendFirebaseCommand('SET_VOLUME', volume);
+            } else {
+                window.executeLocalSetVolume(volume);
+            }
+        };
+        window.executeLocalSetVolume = function(val) {
+            const volume = Math.max(0, Math.min(1, Number(val) || 0));
+            mainAudio.volume = volume;
+            mainVideo.volume = volume;
+            state.isMuted = volume === 0;
+            if (volume > 0) state.lastVolume = volume;
+            window.updateLocalVolumeUI(volume);
+            reportStatusToFirebase();
+        };
+        window.toggleFloatMute = function(event) {
+            if (event) event.stopPropagation();
+            const current = window.currentRole === 'controller'
+                ? Number(document.getElementById('volume-float-slider')?.value ?? 0.8)
+                : Number(getActiveMedia()?.volume ?? 0.8);
+            if (current > 0) {
+                state.lastVolume = current;
+                window.setVolume(0);
+            } else {
+                window.setVolume(state.lastVolume > 0 ? state.lastVolume : 0.8);
+            }
+        };
+        window.muteVolume = window.toggleFloatMute;
+        window.toggleFloatVolumePanel = function(event) {
+            if (event) event.stopPropagation();
+            const panel = document.getElementById('volume-float-panel');
+            if (panel) panel.classList.toggle('hidden');
+        };
+        window.toggleMiniVolumePanel = function(event) { if(event) event.stopPropagation(); document.getElementById('mini-volume-panel')?.classList.toggle('hidden'); };
+        window.toggleFullVolumePanel = function() { document.getElementById('full-volume-panel')?.classList.toggle('hidden'); };
+
+        window.toggleShuffle = function(event) {
+            if(event) event.stopPropagation();
+            window.currentRole === 'controller' ? (window.sendFirebaseCommand && window.sendFirebaseCommand('TOGGLE_SHUFFLE', null)) : window.executeLocalToggleShuffle();
+        };
+        window.executeLocalToggleShuffle = function() {
+            state.isShuffle = !state.isShuffle;
+            window.updateShuffleUI();
+            reportStatusToFirebase();
+        };
+        window.updateShuffleUI = function() {
+            ['btn-shuffle', 'mini-btn-shuffle'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.style.color = state.isShuffle ? 'var(--primary-color)' : '#9ca3af';
+            });
+        };
+
+        window.toggleRepeat = function(event) {
+            if(event) event.stopPropagation();
+            window.currentRole === 'controller' ? (window.sendFirebaseCommand && window.sendFirebaseCommand('TOGGLE_REPEAT', null)) : window.executeLocalToggleRepeat();
+        };
+        window.executeLocalToggleRepeat = function() {
+            state.repeatMode = (state.repeatMode + 1) % 3;
+            window.updateRepeatUI();
+            reportStatusToFirebase();
+        };
+        window.updateRepeatUI = function() {
+            ['btn-repeat', 'mini-btn-repeat'].forEach(id => {
+                const btn = document.getElementById(id);
+                if(!btn) return;
+                btn.style.color = state.repeatMode === 0 ? '#9ca3af' : 'var(--primary-color)';
+                btn.innerHTML = state.repeatMode === 2
+                    ? '<i class="fas fa-redo"></i><span class="absolute text-[8px] font-extrabold top-1 right-1">1</span>'
+                    : '<i class="fas fa-redo"></i>';
+            });
+        };
+
+        function formatTime(sec) { const m = Math.floor(sec / 60), s = Math.floor(sec % 60); return `${m}:${s < 10 ? '0' + s : s}`; }
+
+        let sleepTimerInterval = null, sleepTimerTotalSeconds = 0;
+        let autoPlayTimerInterval = null, autoPlayTimerTotalSeconds = 0;
+
+        window.startSleepTimer = function() {
+            const totalSecs = (parseInt(document.getElementById('timer-hours').value) || 0) * 3600 + (parseInt(document.getElementById('timer-minutes').value) || 0) * 60 + (parseInt(document.getElementById('timer-seconds').value) || 0);
+            window.currentRole === 'controller' ? (window.sendFirebaseCommand && window.sendFirebaseCommand('START_TIMER', totalSecs)) : window.executeLocalStartTimer(totalSecs);
+        };
+        window.executeLocalStartTimer = function(customSecs) {
+            sleepTimerTotalSeconds = customSecs;
+            if (sleepTimerTotalSeconds <= 0) return;
+            if (sleepTimerInterval) clearInterval(sleepTimerInterval);
+            document.getElementById('btn-timer-cancel').classList.remove('hidden');
+            document.getElementById('btn-timer-start').textContent = "Actualizar";
+            document.getElementById('float-sleep-timer').classList.remove('hidden');
+            updateTimerUI();
+            sleepTimerInterval = setInterval(() => {
+                sleepTimerTotalSeconds--;
+                if (sleepTimerTotalSeconds <= 0) { clearInterval(sleepTimerInterval); sleepTimerInterval = null; executeSleepTimeout(); } 
+                else updateTimerUI();
+            }, 1000);
+        };
+        window.cancelSleepTimer = function() { window.currentRole === 'controller' ? (window.sendFirebaseCommand && window.sendFirebaseCommand('CANCEL_TIMER', null)) : window.executeLocalCancelTimer(); };
+        window.executeLocalCancelTimer = function() {
+            if (sleepTimerInterval) { clearInterval(sleepTimerInterval); sleepTimerInterval = null; }
+            sleepTimerTotalSeconds = 0;
+            document.getElementById('btn-timer-cancel').classList.add('hidden');
+            document.getElementById('btn-timer-start').textContent = "Iniciar Apagado";
+            document.getElementById('float-sleep-timer').classList.add('hidden');
+            ['timer-hours', 'timer-minutes', 'timer-seconds'].forEach(id => document.getElementById(id).value = "");
+            reportStatusToFirebase();
+        };
+        function updateTimerUI() {
+            const timeStr = `${Math.floor(sleepTimerTotalSeconds / 3600).toString().padStart(2,'0')}:${Math.floor((sleepTimerTotalSeconds % 3600) / 60).toString().padStart(2,'0')}:${(sleepTimerTotalSeconds % 60).toString().padStart(2,'0')}`;
+            document.getElementById('float-sleep-text').textContent = timeStr;
+            reportStatusToFirebase();
+        }
+        function executeSleepTimeout() { if (state.isPlaying) window.executeLocalPause(); window.executeLocalCancelTimer(); }
+
+        window.startAutoPlayTimer = function() {
+            const totalSecs = (parseInt(document.getElementById('start-timer-hours').value) || 0) * 3600 + (parseInt(document.getElementById('start-timer-minutes').value) || 0) * 60 + (parseInt(document.getElementById('start-timer-seconds').value) || 0);
+            window.currentRole === 'controller' ? (window.sendFirebaseCommand && window.sendFirebaseCommand('START_AUTOPLAY', totalSecs)) : window.executeLocalStartAutoPlay(totalSecs);
+        };
+        window.executeLocalStartAutoPlay = function(customSecs) {
+            autoPlayTimerTotalSeconds = customSecs;
+            if (autoPlayTimerTotalSeconds <= 0) return;
+            if (autoPlayTimerInterval) clearInterval(autoPlayTimerInterval);
+            document.getElementById('btn-start-timer-cancel').classList.remove('hidden');
+            document.getElementById('btn-start-timer-start').textContent = "Actualizar";
+            document.getElementById('float-auto-timer').classList.remove('hidden');
+            updateAutoPlayTimerUI();
+            autoPlayTimerInterval = setInterval(() => {
+                autoPlayTimerTotalSeconds--;
+                if (autoPlayTimerTotalSeconds <= 0) { clearInterval(autoPlayTimerInterval); autoPlayTimerInterval = null; executeAutoPlayTimeout(); } 
+                else updateAutoPlayTimerUI();
+            }, 1000);
+        };
+        window.cancelAutoPlayTimer = function() { window.currentRole === 'controller' ? (window.sendFirebaseCommand && window.sendFirebaseCommand('CANCEL_AUTOPLAY', null)) : window.executeLocalCancelAutoPlay(); };
+        window.executeLocalCancelAutoPlay = function() {
+            if (autoPlayTimerInterval) { clearInterval(autoPlayTimerInterval); autoPlayTimerInterval = null; }
+            autoPlayTimerTotalSeconds = 0;
+            document.getElementById('btn-start-timer-cancel').classList.add('hidden');
+            document.getElementById('btn-start-timer-start').textContent = "Programar Encendido";
+            document.getElementById('float-auto-timer').classList.add('hidden');
+            ['start-timer-hours', 'start-timer-minutes', 'start-timer-seconds'].forEach(id => document.getElementById(id).value = "");
+            reportStatusToFirebase();
+        };
+        function updateAutoPlayTimerUI() {
+            const timeStr = `${Math.floor(autoPlayTimerTotalSeconds / 3600).toString().padStart(2,'0')}:${Math.floor((autoPlayTimerTotalSeconds % 3600) / 60).toString().padStart(2,'0')}:${(autoPlayTimerTotalSeconds % 60).toString().padStart(2,'0')}`;
+            document.getElementById('float-auto-text').textContent = timeStr;
+            reportStatusToFirebase();
+        }
+        function executeAutoPlayTimeout() { window.executeLocalCancelAutoPlay(); if (!state.isPlaying) window.executeLocalPlay(); }
+
+        let audioCtx = null, sourceNode = null, audioStreamDestination = null, localOutputGain = null, remoteStreamGain = null;
+        let remoteStreamVolume = Number(localStorage.getItem('franklin_remote_stream_volume') || 0.8);
+        remoteStreamVolume = Math.max(0, Math.min(1, remoteStreamVolume));
+        window.executeLocalSetStreamVolume = function(value) {
+            remoteStreamVolume = Math.max(0, Math.min(1, Number(value) || 0));
+            try { localStorage.setItem('franklin_remote_stream_volume', String(remoteStreamVolume)); } catch (_) {}
+            if (remoteStreamGain && audioCtx && audioCtx.state !== 'closed') {
+                remoteStreamGain.gain.setTargetAtTime(remoteStreamVolume, audioCtx.currentTime, 0.035);
+            }
+            const label = document.getElementById('volume-float-percent');
+            if (label) label.textContent = `${Math.round(remoteStreamVolume * 100)}% · transmisión`;
+        };
+        let keepAliveOscillator = null, keepAliveGain = null;
+        if (mainAudio) {
+            mainAudio.preload = 'auto';
+            mainAudio.setAttribute('playsinline', '');
+            mainAudio.setAttribute('webkit-playsinline', '');
+        }
+
+        function startAudioKeepAlive() {
+            if (!audioCtx || audioCtx.state === 'closed' || keepAliveOscillator) return;
+            try {
+                keepAliveOscillator = audioCtx.createOscillator();
+                keepAliveGain = audioCtx.createGain();
+                keepAliveOscillator.frequency.value = 1;
+                keepAliveGain.gain.value = 0.0001;
+                keepAliveOscillator.connect(keepAliveGain);
+                keepAliveGain.connect(audioCtx.destination);
+                keepAliveOscillator.start();
+            } catch (e) {
+                keepAliveOscillator = null;
+                keepAliveGain = null;
+            }
+        }
+
+        function stopAudioKeepAlive() {
+            if (keepAliveOscillator) {
+                try { keepAliveOscillator.stop(); } catch (e) {}
+                try { keepAliveOscillator.disconnect(); } catch (e) {}
+            }
+            if (keepAliveGain) {
+                try { keepAliveGain.disconnect(); } catch (e) {}
+            }
+            keepAliveOscillator = null;
+            keepAliveGain = null;
+        }
+
+        async function maintainAudioContext() {
+            if (!state.isPlaying || !audioCtx || audioCtx.state === 'closed') return;
+            try {
+                if (audioCtx.state === 'suspended') await audioCtx.resume();
+                if (audioCtx.state === 'running') startAudioKeepAlive();
+            } catch (e) {
+                console.warn('No se pudo reactivar AudioContext en segundo plano:', e);
+            }
+        }
+
+        async function recoverBackgroundAudio() {
+            if (document.visibilityState === 'visible') {
+                await maintainAudioContext();
+                await resumeRemoteAudioOutputs();
+                // Reanuda el elemento multimedia y el grafo de transmisión al volver a primer plano.
+                if (state.isPlaying && window.currentRole === 'controlled') {
+                    const active = getActiveMedia();
+                    if (active && active.paused) {
+                        try { await active.play(); } catch (e) {
+                            console.info('Android/WebView bloqueó la reanudación automática; puede requerir una acción del usuario:', e);
+                        }
+                    }
+                }
+                if ('mediaSession' in navigator) navigator.mediaSession.playbackState = state.isPlaying ? 'playing' : 'paused';
+            }
+        }
+        document.addEventListener('visibilitychange', recoverBackgroundAudio);
+        window.addEventListener('pageshow', recoverBackgroundAudio);
+        window.addEventListener('focus', recoverBackgroundAudio);
+        document.addEventListener('resume', recoverBackgroundAudio);
+        document.addEventListener('freeze', () => {
+            // Se conserva el estado de reproducción; Android puede congelar el WebView de todos modos.
+            try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = state.isPlaying ? 'playing' : 'paused'; } catch (_) {}
+        });
+        function setupAudioEngine() {
+            if (audioCtx) return;
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            audioCtx = new AudioContext();
+            audioCtx.onstatechange = () => { if (state.isPlaying && audioCtx.state === 'suspended') setTimeout(() => maintainAudioContext(), 150); };
+            sourceNode = audioCtx.createMediaElementSource(mainAudio);
+            localOutputGain = audioCtx.createGain(); localOutputGain.gain.value = localOnlyMuted ? 0 : localOnlySavedVolume;
+            sourceNode.connect(localOutputGain); localOutputGain.connect(audioCtx.destination);
+            // Ganancia independiente: controla SOLO el audio enviado por WebRTC a los controladores/TV.
+            remoteStreamGain = audioCtx.createGain(); remoteStreamGain.gain.value = remoteStreamVolume;
+            audioStreamDestination = audioCtx.createMediaStreamDestination();
+            sourceNode.connect(remoteStreamGain); remoteStreamGain.connect(audioStreamDestination);
+            let franklinMicSource = null;
+            window.__franklinSetMicStream = stream => { try { if (franklinMicSource) { franklinMicSource.disconnect(); franklinMicSource=null; } if (stream) { franklinMicSource=audioCtx.createMediaStreamSource(stream); franklinMicSource.connect(audioStreamDestination); } } catch(e) { console.warn('Mezcla de micrófono:',e); } };
+            window.__franklinClearMicStream = () => { try { if (franklinMicSource) franklinMicSource.disconnect(); } catch(e) {} franklinMicSource=null; };
+            window.__franklinSetLocalAudioEnabled = enabled => { if(localOutputGain) localOutputGain.gain.setTargetAtTime(enabled?1:0,audioCtx.currentTime,.025); };
+            window.__franklinSetLocalOnlyVolume = value => { if(localOutputGain) localOutputGain.gain.setTargetAtTime(Math.max(0,Math.min(1,Number(value)||0)),audioCtx.currentTime,.025); };
+            window.__franklinGetAudioStream = () => audioStreamDestination ? audioStreamDestination.stream : null;
+        }
+        let localOnlyMuted=false, localOnlySavedVolume=1, localVolumeHoldTimer=null, localVolumeHoldTriggered=false;
+        window.setLocalOnlyVolume = value => {
+            const v=Math.max(0,Math.min(1,Number(value)||0)); if(v>0)localOnlySavedVolume=v; localOnlyMuted=v===0;
+            if (!audioCtx && window.currentRole !== 'controller') { try { setupAudioEngine(); } catch (_) {} }
+            if(window.__franklinSetLocalOnlyVolume)window.__franklinSetLocalOnlyVolume(v);
+            const slider=document.getElementById('local-volume-slider');if(slider)slider.value=v;
+            const label=document.getElementById('local-volume-percent');if(label)label.textContent=Math.round(v*100)+'%';
+            const icon=document.getElementById('local-mute-icon');if(icon)icon.className='fas '+(v===0?'fa-volume-mute':v<.5?'fa-volume-down':'fa-volume-up');
+        };
+        window.toggleLocalVolumePanel = event => {
+            if (event) event.stopPropagation();
+            const panel = document.getElementById('local-volume-popover');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                const slider = document.getElementById('local-volume-slider');
+                if (slider) slider.value = localOnlyMuted ? 0 : localOnlySavedVolume;
+            }
+        };
+        let headerRemoteVolume = 0.8;
+        window.updateHeaderRemoteVolumeUI = function(value) {
+            headerRemoteVolume = Math.max(0, Math.min(1, Number(value) || 0));
+            const slider = document.getElementById('volume-float-slider');
+            const percent = document.getElementById('volume-float-percent');
+            const icon = document.getElementById('volume-float-icon');
+            if (slider && !window.isDraggingHeaderRemoteVolume) slider.value = headerRemoteVolume;
+            if (percent) percent.textContent = `${Math.round(headerRemoteVolume * 100)}% · remoto`;
+            if (icon) icon.className = 'fas ' + (headerRemoteVolume === 0 ? 'fa-volume-mute' : headerRemoteVolume < 0.5 ? 'fa-volume-down' : 'fa-volume-up');
+        };
+        window.setHeaderRemoteVolume = function(value) {
+            const volume = Math.max(0, Math.min(1, Number(value) || 0));
+            headerRemoteVolume = volume;
+            window.updateHeaderRemoteVolumeUI(volume);
+
+            // El control superior funciona desde cualquiera de los dos roles.
+            // Si se mueve en el Reproductor, se aplica inmediatamente a la rama
+            // de transmisión; si se mueve en un Controlador, se envía al Reproductor.
+            if (window.sendFirebaseStreamVolume) {
+                window.sendFirebaseStreamVolume(volume);
+            }
+            if (window.currentRole === 'controlled' &&
+                window.executeLocalSetStreamVolume) {
+                window.executeLocalSetStreamVolume(volume);
+            }
+        };
+        window.toggleHeaderVolume = event => {
+            if (event) event.stopPropagation();
+            const panel = document.getElementById('volume-float-panel');
+            if (panel) panel.classList.toggle('hidden');
+            const slider = document.getElementById('volume-float-slider');
+            if (slider) slider.value = headerRemoteVolume;
+        };
+        document.addEventListener('pointerdown', event => {
+            if (event.target && event.target.id === 'volume-float-slider') window.isDraggingHeaderRemoteVolume = true;
+        });
+        document.addEventListener('pointerup', () => { window.isDraggingHeaderRemoteVolume = false; });
+        document.addEventListener('click',event=>{const p=document.getElementById('local-volume-popover');if(p&&!event.target.closest('#local-mute-btn'))p.classList.add('hidden');const v=document.getElementById('volume-float-panel');if(v&&!event.target.closest('#volume-header-wrap'))v.classList.add('hidden');});
+
+        const settingsModal = document.getElementById('settings-modal');
+        window.openSettings = function() {
+            if(settingsModal) { settingsModal.classList.remove('hidden'); setTimeout(() => settingsModal.classList.add('opacity-100'), 10); }
+            history.pushState({menu: 'settings'}, '');
+        };
+        window.closeSettings = function(fromHistory = false) {
+            if(settingsModal) { settingsModal.classList.remove('opacity-100'); setTimeout(() => settingsModal.classList.add('hidden'), 300); }
+        };
+        window.syncSettingsRemote = function(settingsObj) { if (window.sendFirebaseSettings) window.sendFirebaseSettings(settingsObj); };
+        window.applySyncedSettings = function(settings) { if (!settings) return; if (settings.themeColor) updateThemeColor(settings.themeColor, true); if (settings.appName) updateAppName(settings.appName, true); };
+        window.updateAppName = function(name, fromRemote = false) { const titleEl = document.getElementById('app-title'); const settingNameEl = document.getElementById('setting-name'); if(titleEl) titleEl.textContent = name; if(settingNameEl) settingNameEl.value = name; localStorage.setItem('franklin_pro_name', name); updateMediaSession(); if (!fromRemote) syncSettingsRemote({ appName: name }); };
+        window.updateThemeColor = function(color, fromRemote = false) { document.documentElement.style.setProperty('--primary-color', color); const settingColorEl = document.getElementById('setting-color'); if (settingColorEl) settingColorEl.value = color; localStorage.setItem('franklin_pro_color', color); if (!fromRemote) syncSettingsRemote({ themeColor: color }); };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedRole = localStorage.getItem('franklin_pro_role') || 'controlled'; switchRole(savedRole);
+            updateAppName(localStorage.getItem('franklin_pro_name') || "Music Franklin Pro", true);
+            updateThemeColor(localStorage.getItem('franklin_pro_color') || "#22d3ee", true);
+
+attemptAutoLoadFolder(); initMediaSessionActions(); window.updateLocalVolumeUI(mainAudio.volume || 0.8);
+        window.updateHeaderRemoteVolumeUI(remoteStreamVolume);
+            checkNetwork();
+        });
+    </script>
+<script id="franklin-v4-functionality">
+    (function(){
+        const $=id=>document.getElementById(id);
+        const fs=()=>window.__folderState||{};
+        const safeStore=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+        
+        window.setLibraryTrackView=function(v){fs().folderView=v;safeStore('franklin_track_view',v);if(typeof renderizarEstructuraCarpetasUI==='function')renderizarEstructuraCarpetasUI();};
+        window.setLibraryTrackSort=async function(v){
+            fs().folderSort=v;
+            safeStore('franklin_track_sort',v);
+            if(window.currentRole==='controller' && window.sendFirebaseCommand) {
+                window.sendFirebaseCommand('LOAD_SORT_METADATA',v);
+            } else if(window.prepareFolderSortMetadata) {
+                await window.prepareFolderSortMetadata(v);
+                if(window.syncLibraryToFirebase) window.syncLibraryToFirebase();
+            }
+            if(typeof renderizarEstructuraCarpetasUI==='function')renderizarEstructuraCarpetasUI();
+        };
+        window.refreshCurrentTrackHighlight=function(){
+            const list=$('file-list');if(!list)return;
+            list.querySelectorAll('.cancion-item-ui').forEach(el=>{
+                const active=el.id==='item-track-'+window.indicePistaActual;
+                el.classList.toggle('is-current-track',active);
+                if(active)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');
+            });
+        };
+
+        const audio=$('main-audio');
+        if(audio){
+            ['play','loadedmetadata'].forEach(ev=>audio.addEventListener(ev,()=>setTimeout(()=>window.refreshCurrentTrackHighlight(),80)));
+        }
+
+        document.addEventListener('DOMContentLoaded',async()=>{
+            try{
+                const view=localStorage.getItem('franklin_track_view')||'list';
+                const sort=localStorage.getItem('franklin_track_sort')||'name';
+                if(fs()){fs().folderView=view;fs().folderSort=sort;}
+                if(window.prepareFolderSortMetadata) await window.prepareFolderSortMetadata(sort);
+                if(typeof renderizarEstructuraCarpetasUI==='function') renderizarEstructuraCarpetasUI();
+                const v=$('setting-track-view');if(v)v.value=view;
+                const so=$('setting-track-sort');if(so)so.value=sort;
+            }catch(e){}
+
+            document.addEventListener('click',e=>{
+                const b=e.target.closest('#nav-library');if(b)setTimeout(()=>window.refreshCurrentTrackHighlight(),120);
+            });
+            window.addEventListener('popstate',()=>setTimeout(()=>window.refreshCurrentTrackHighlight(),160));
+            const lib=$('view-library');
+            if(lib&&typeof MutationObserver!=='undefined'){
+                new MutationObserver(()=>{if(lib.classList.contains('active'))setTimeout(()=>window.refreshCurrentTrackHighlight(),80);}).observe(lib,{attributes:true,attributeFilter:['class']});
+            }
+        });
+    })();
+    </script>
+<script id="franklin-music-only-tv-controller">
+    (function () {
+        'use strict';
+        const body = document.body;
+        const overlay = document.getElementById('franklin-music-only-screen');
+        const tvButton = document.getElementById('setting-tv-mode-btn');
+        const tvKeySetting = document.getElementById('setting-tv-key-one');
+        let musicOnly = false;
+        let tvMode = false;
+        let tvKeyOne = true;
+
+        function safeGet(key, fallback) {
+            try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
+            catch (_) { return fallback; }
+        }
+        function safeSet(key, value) {
+            try { localStorage.setItem(key, value); } catch (_) {}
+        }
+
+        window.__franklinMusicOnlyActive = false;
+
+        window.toggleMusicOnlyMode = function () {
+            if (musicOnly) return;
+            musicOnly = true;
+            window.__franklinMusicOnlyActive = true;
+            body.classList.add('franklin-music-only');
+            if (overlay) {
+                overlay.style.display = 'block';
+                overlay.setAttribute('aria-hidden', 'false');
+            }
+            try { history.pushState({ franklinMusicOnly: true }, '', location.href); } catch (_) {}
+        };
+
+        window.exitMusicOnlyMode = function () {
+            if (!musicOnly) return;
+            musicOnly = false;
+            window.__franklinMusicOnlyActive = false;
+            body.classList.remove('franklin-music-only');
+            if (overlay) {
+                overlay.style.display = 'none';
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+        };
+
+        window.toggleTVMode = function (force) {
+            tvMode = typeof force === 'boolean' ? force : !tvMode;
+            body.classList.toggle('franklin-tv-mode', tvMode);
+            safeSet('franklin_tv_mode', tvMode ? 'true' : 'false');
+            if (tvButton) {
+                tvButton.innerHTML = tvMode
+                    ? '<i class="fas fa-tv mr-2"></i>Desactivar modo TV'
+                    : '<i class="fas fa-tv mr-2"></i>Activar modo TV';
+            }
+            return tvMode;
+        };
+
+        window.setTVKeyOne = function (enabled) {
+            tvKeyOne = !!enabled;
+            safeSet('franklin_tv_key_one', tvKeyOne ? 'true' : 'false');
+            if (tvKeySetting) tvKeySetting.checked = tvKeyOne;
+        };
+
+        if (overlay) {
+            ['click', 'dblclick', 'touchstart', 'touchend', 'pointerdown'].forEach(type => {
+                overlay.addEventListener(type, event => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }, { passive: false });
+            });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            const key = event.key;
+            const code = event.keyCode || event.which;
+            const isBack = key === 'Escape' || key === 'Backspace' || key === 'BrowserBack' || code === 4 || code === 27 || code === 8;
+            const isOne = key === '1' || code === 49 || code === 97;
+
+            if (musicOnly) {
+                if (isBack || (tvMode && tvKeyOne && isOne)) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    history.back();
+                    return;
+                }
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                return;
+            }
+
+            if (tvMode && tvKeyOne && isOne) {
+                const target = event.target;
+                const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+                if (!typing) {
+                    event.preventDefault();
+                    window.toggleMusicOnlyMode();
+                }
+            }
+        }, true);
+
+        function restoreModes() {
+            window.toggleTVMode(safeGet('franklin_tv_mode', 'false') === 'true');
+            window.setTVKeyOne(safeGet('franklin_tv_key_one', 'true') !== 'false');
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', restoreModes, { once: true });
+        } else {
+            restoreModes();
+        }
+    })();
+    </script>
+<script src="./local-sync.js"></script>
+<script>
+(function(){
+  if ('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')) {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(e){console.warn('PWA: no se pudo registrar Service Worker',e);}); });
+  }
+  if(window.FranklinLAN){
+    var lanButton=document.createElement('button');lanButton.type='button';lanButton.textContent='⌁ LAN';lanButton.setAttribute('aria-label','Configurar servidor de red local');lanButton.style.cssText='position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9998;padding:9px 13px;border:1px solid rgba(103,232,249,.35);border-radius:999px;background:rgba(8,18,35,.92);color:#a5f3fc;font:700 12px system-ui;box-shadow:0 6px 22px #0006';lanButton.addEventListener('click',function(){window.FranklinLAN.configure();});document.body.appendChild(lanButton);
+    window.addEventListener('franklin:lan',function(ev){var m=ev.detail||{};if(m.type==='status')window.__franklinLanLastStatus=m.payload; if(m.type==='library')window.__franklinLanLastLibrary=m.payload; if(m.type==='streamVolume'&&m.payload){var v=Math.max(0,Math.min(1,Number(m.payload.value)||0));if(window.updateHeaderRemoteVolumeUI)window.updateHeaderRemoteVolumeUI(v);if(window.currentRole==='controlled'&&window.executeLocalSetStreamVolume)window.executeLocalSetStreamVolume(v);}});
+  }
+  var audio=document.getElementById('main-audio');
+  if(audio&&'mediaSession' in navigator){['play','pause','timeupdate','loadedmetadata','durationchange'].forEach(function(name){audio.addEventListener(name,function(){try{var title=document.getElementById('full-title')?.textContent||document.getElementById('mini-title')?.textContent||'Music Franklin Pro';navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:'Music Franklin Pro',album:'Biblioteca personal',artwork:[{src:'./icons/icon-192.png',sizes:'192x192',type:'image/png'},{src:'./icons/icon-512.png',sizes:'512x512',type:'image/png'}]});navigator.mediaSession.playbackState=audio.paused?'paused':'playing';if(audio.duration>0&&navigator.mediaSession.setPositionState)navigator.mediaSession.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate||1,position:Math.min(audio.currentTime,audio.duration)});}catch(_){} });});}
+})();
+</script>
+</body>
+</html>
